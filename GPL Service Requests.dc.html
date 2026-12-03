@@ -42,75 +42,100 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ showHeaderBar }}" hint-placeholder-val="{{ true }}">
   <div style="background:#ffffff; border-bottom:1px solid rgba(19,28,46,0.10); padding:{{ headerPadding }};">
     <div style="width:100%; min-width:0;">
       <sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}">
         <h1 style="font-size:24px; font-weight:700; letter-spacing:-0.02em; color:var(--fg-1);">{{ standaloneTitle }}</h1>
         <p style="font-size:14px; line-height:1.5; color:var(--fg-3); margin-top:4px;">Account 40 2938 1 · Lot 22 Sheriff Street, Georgetown · Zone 2 — Demerara</p>
       </sc-if>
-      <div style="display:flex; flex-wrap:wrap; gap:24px; margin-top:{{ tabsMarginTop }};">
-        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
-          <span onClick="{{ tab.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:0 2px 12px; font-size:14.5px; font-weight:600; color:{{ tab.fg }}; border-bottom:2.5px solid {{ tab.border }}; transition:var(--tr-control); display:inline-flex; align-items:center; gap:8px;">{{ tab.label }}<sc-if value="{{ tab.hasCount }}"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:{{ tab.countBg }}; color:{{ tab.countFg }}; font-size:11.5px; font-weight:700;">{{ tab.count }}</span></sc-if></span>
-        </sc-for>
-      </div>
     </div>
   </div>
+  </sc-if>
+  <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#ffffff; border-bottom:1px solid rgba(19,28,46,0.10); padding:{{ headerPadding }};">
+    <div style="width:100%; min-width:0; display:flex; flex-wrap:wrap; align-items:flex-end; gap:24px; margin-top:{{ tabsMarginTop }}; height:30px;">
+      <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+        <span onClick="{{ tab.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:0 2px 8px; font-size:14.5px; font-weight:600; color:{{ tab.fg }}; border-bottom:2.5px solid {{ tab.border }}; transition:var(--tr-control); display:inline-flex; align-items:center; gap:8px;">{{ tab.label }}<sc-if value="{{ tab.hasCount }}"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:{{ tab.countBg }}; color:{{ tab.countFg }}; font-size:11.5px; font-weight:700;">{{ tab.count }}</span></sc-if></span>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
 
-  <div style="width:100%; min-width:0; padding:clamp(20px,3vw,28px) 16px 72px;">
+  <div style="width:100%; min-width:0; padding:16px 16px 72px;">
 
     <sc-if value="{{ isStatus }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ isOutagesMode }}">
-        <section data-screen-label="What is happening?" style="display:flex; flex-direction:column; gap:14px; margin-bottom:20px; background:#ffffff; border:1px solid #e2e5ee; border-radius:14px; padding:clamp(16px,2.6vw,20px) clamp(16px,2.6vw,20px) 16px; box-shadow:0 1px 3px rgba(19,28,46,0.05);">
+        <section data-screen-label="What is happening?" style="display:flex; flex-direction:column; gap:14px; margin-top:16px; margin-bottom:20px; background:#ffffff; border:1px solid #e2e5ee; border-radius:14px; padding:clamp(16px,2.6vw,20px) clamp(16px,2.6vw,20px) 16px; box-shadow:0 1px 3px rgba(19,28,46,0.05);">
           <dc-import name="GPL Report an Issue" embedded="{{ true }}" chromeless="{{ true }}" force-mode="report" intent="{{ reportIntent }}" report-scope="{{ reportScope }}" rail-width="{{ railWidth }}" on-family-pick="{{ jumpToReportFull }}" hide-stepper="{{ true }}" hint-size="100%,720px"></dc-import>
         </section>
       </sc-if>
-      <dc-import name="GPL Report an Issue" embedded="{{ true }}" chromeless="{{ true }}" force-mode="status" report-scope="{{ reportScope }}" hint-size="100%,720px"></dc-import>
+      <sc-if value="{{ !reportFormOpen }}">
+        <dc-import name="GPL Report an Issue" embedded="{{ true }}" chromeless="{{ true }}" force-mode="status" report-scope="{{ reportScope }}" hint-size="100%,720px"></dc-import>
+      </sc-if>
     </sc-if>
 
     <sc-if value="{{ isProblem }}">
-      <section data-screen-label="Report a problem" style="display:flex; flex-direction:column; gap:14px;">
-        <span onClick="{{ backFromReportFull }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> {{ backFromReportLabel }}</span>
+      <section data-screen-label="Report a problem" style="display:flex; flex-direction:column; gap:14px; margin-top:16px;">
         <dc-import name="GPL Report an Issue" embedded="{{ true }}" chromeless="{{ true }}" force-mode="report" intent="{{ reportIntent }}" report-scope="{{ reportScope }}" rail-width="{{ railWidth }}" hint-size="100%,720px"></dc-import>
       </section>
     </sc-if>
 
     <sc-if value="{{ isCatalogue }}">
-      <section data-screen-label="Which service do you need?" style="display:flex; flex-direction:column; gap:14px; margin-bottom:20px; background:#ffffff; border:1px solid #e2e5ee; border-radius:14px; padding:clamp(16px,2.6vw,20px) clamp(16px,2.6vw,20px) 16px; box-shadow:0 1px 3px rgba(19,28,46,0.05);">
+      <section data-screen-label="Which service do you need?" style="display:flex; flex-direction:column; gap:14px; margin-top:16px; margin-bottom:20px; background:#ffffff; border:1px solid #e2e5ee; border-radius:14px; padding:clamp(16px,2.6vw,20px) clamp(16px,2.6vw,20px) 16px; box-shadow:0 1px 3px rgba(19,28,46,0.05);">
+        <sc-if value="{{ showCatalogueBackBtn }}">
+        <span onClick="{{ catalogueBack }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 16px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:13.5px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back</span>
+        </sc-if>
         <div>
-          <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">Which service do you need?</h2>
-          <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Pick the closest match. Each category opens the requests you can raise there.</p>
+          <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">What can we help you with?</h2>
+          <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Choose the service you need to get started.</p>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:12px;">
-          <sc-for list="{{ families }}" as="fam" hint-placeholder-count="3">
-            <div onClick="{{ fam.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:16px; padding:18px; display:flex; gap:14px; align-items:flex-start; transition:var(--tr-surface);" style-hover="border-color:var(--agency-accent); box-shadow:0 8px 22px rgba(19,28,46,0.10); transform:translateY(-2px);">
-              <span style="flex:none; width:42px; height:42px; border-radius:12px; background:var(--agency-accent-soft); color:var(--agency-accent); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ fam.icon }}" style="width:21px;height:21px"></i></span>
-              <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
-                <span style="font-size:15.5px; font-weight:700; color:var(--fg-1);">{{ fam.title }}</span>
-                <span style="font-size:13.5px; line-height:1.5; color:var(--fg-3);">{{ fam.hint }}</span>
-              </span>
-              <span style="flex:none; color:var(--fg-4); margin-top:10px;"><i data-lucide="chevron-right" style="width:18px;height:18px"></i></span>
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px;">
+          <div style="flex:1 1 320px; position:relative; min-width:0;">
+            <div style="position:relative; display:flex; align-items:center;">
+              <span style="position:absolute; left:15px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:18px;height:18px"></i></span>
+              <input value="{{ catalogueQuery }}" onChange="{{ onCatalogueInput }}" onFocus="{{ onCatalogueFocus }}" placeholder="Search or select a service" role="combobox" aria-expanded="{{ catalogueOpen }}" style="width:100%; height:44px; padding:0 40px 0 42px; border-radius:14px; border:1px solid rgba(19,28,46,0.14); background:#ffffff; font-size:14.5px; color:var(--fg-1); outline:none; box-sizing:border-box;" style-focus="border-color:var(--agency-accent); box-shadow:0 0 0 3px var(--agency-accent-ring);"/>
+              <span onClick="{{ catalogueClear }}" role="button" tabIndex="{{ zero }}" aria-label="Clear search" title="Clear search" style="display:{{ catalogueClearDisplay }}; position:absolute; right:8px; width:28px; height:28px; border-radius:999px; align-items:center; justify-content:center; color:var(--fg-3); cursor:pointer;" style-hover="background:rgba(19,28,46,0.06); color:var(--fg-1);"><i data-lucide="x" style="width:16px;height:16px"></i></span>
             </div>
-          </sc-for>
+            <sc-if value="{{ catalogueOpen }}">
+              <div onClick="{{ catalogueCloseDropdown }}" style="position:fixed; inset:0; z-index:19;"></div>
+              <div style="position:absolute; z-index:20; top:50px; left:0; right:0; max-height:360px; overflow-y:auto; background:#ffffff; border:1px solid rgba(19,28,46,0.12); border-radius:14px; box-shadow:0 12px 32px rgba(19,28,46,0.14); display:flex; flex-direction:column;">
+                <sc-for list="{{ catalogueOptions }}" as="op" hint-placeholder-count="6">
+                  <div onClick="{{ op.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:12px 16px; border-bottom:1px solid rgba(19,28,46,0.06); background:{{ op.selected ? 'var(--agency-accent-soft)' : 'transparent' }};" style-hover="background:var(--surface-2);">
+                    <div style="font-size:14px; font-weight:600; color:var(--fg-1);">{{ op.label }}</div>
+                    <div style="font-size:12.5px; line-height:1.45; color:var(--fg-3); margin-top:2px;">{{ op.hint }}</div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ catalogueNoResults }}">
+                  <div style="padding:16px; font-size:13.5px; color:var(--fg-3);">No matching request found.</div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" disabled="{{ !cataloguePick }}" on-click="{{ openForm }}" hint-size="auto,44px" style="height:44px;">Continue</x-import>
         </div>
 
+        <sc-if value="{{ false }}">
         <div style="background:var(--agency-accent-soft); border:1px solid rgba(64,66,147,0.24); border-radius:16px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
           <span style="flex:none; color:var(--agency-accent); margin-top:1px;"><i data-lucide="zap-off" style="width:19px;height:19px"></i></span>
           <p style="flex:1 1 260px; min-width:0; font-size:13.5px; line-height:1.55; color:var(--fg-2);">Power out, a leaning pole, a burning smell or a sparking wire? Those are asked differently so a crew can be dispatched straight away.</p>
           <span onClick="{{ goProblem }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="triangle-alert" style="width:17px;height:17px"></i> Report a problem instead</span>
         </div>
+        </sc-if>
       </section>
     </sc-if>
 
     <sc-if value="{{ isCatalogueFamily }}">
-      <section data-screen-label="Service category" style="display:flex; flex-direction:column; gap:14px;">
-        <span onClick="{{ backToFamilies }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back to My services</span>
-        <section data-screen-label="Progress" style="display:flex; align-items:center; gap:8px;">
-          <sc-for list="{{ formSteps }}" as="fs" hint-placeholder-count="4">
-            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:7px;">
-              <span style="height:4px; border-radius:999px; background:{{ fs.bar }};"></span>
-              <span style="font-size:12px; font-weight:600; color:{{ fs.fg }};">{{ fs.label }}</span>
-            </div>
-          </sc-for>
+      <section data-screen-label="Service category" style="display:flex; flex-direction:column; gap:14px; margin-top:16px;">
+        <span onClick="{{ backToFamilies }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back to My requests</span>
+        <section data-screen-label="Progress" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-size:13px; font-weight:700; color:var(--agency-accent);">Step {{ formStepPos }} of {{ formStepTotal }} &middot; {{ formStepLabelNow }}</span>
+            <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">{{ formStepNextLabel }}</span>
+          </div>
+          <div style="height:6px; border-radius:999px; background:rgba(19,28,46,0.09); overflow:hidden;">
+            <div style="width:{{ formStepPercent }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
+          </div>
         </section>
         <nav aria-label="Breadcrumb" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:600;">
           <span onClick="{{ backToFamilies }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; color:var(--fg-3);" style-hover="color:var(--agency-accent);">My services</span>
@@ -137,17 +162,42 @@
     </sc-if>
 
     <sc-if value="{{ isForm }}">
-      <section data-screen-label="Guided request form" style="display:flex; flex-direction:column; gap:18px;">
+      <section data-screen-label="Guided request form" style="display:flex; flex-direction:column; gap:18px; margin-top:16px;">
 
-        <span onClick="{{ backToCatalogue }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> All request types</span>
 
-        <section data-screen-label="Progress" style="display:flex; align-items:center; gap:8px;">
-          <sc-for list="{{ formSteps }}" as="fs" hint-placeholder-count="3">
-            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:7px;">
-              <span style="height:4px; border-radius:999px; background:{{ fs.bar }};"></span>
-              <span style="font-size:12px; font-weight:600; color:{{ fs.fg }};">{{ fs.label }}</span>
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px;">
+          <div style="flex:1 1 320px; position:relative; min-width:0;">
+            <div style="position:relative; display:flex; align-items:center;">
+              <span style="position:absolute; left:15px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:18px;height:18px"></i></span>
+              <input value="{{ catalogueQuery }}" onChange="{{ onCatalogueInput }}" onFocus="{{ onCatalogueFocus }}" placeholder="Search or choose a request category" role="combobox" aria-expanded="{{ catalogueOpen }}" style="width:100%; height:44px; padding:0 40px 0 42px; border-radius:14px; border:1px solid rgba(19,28,46,0.14); background:#ffffff; font-size:14.5px; color:var(--fg-1); outline:none; box-sizing:border-box;" style-focus="border-color:var(--agency-accent); box-shadow:0 0 0 3px var(--agency-accent-ring);"/>
+              <span onClick="{{ catalogueClear }}" role="button" tabIndex="{{ zero }}" aria-label="Clear search" title="Clear search" style="display:{{ catalogueClearDisplay }}; position:absolute; right:8px; width:28px; height:28px; border-radius:999px; align-items:center; justify-content:center; color:var(--fg-3); cursor:pointer;" style-hover="background:rgba(19,28,46,0.06); color:var(--fg-1);"><i data-lucide="x" style="width:16px;height:16px"></i></span>
             </div>
-          </sc-for>
+            <sc-if value="{{ catalogueOpen }}">
+              <div onClick="{{ catalogueCloseDropdown }}" style="position:fixed; inset:0; z-index:19;"></div>
+              <div style="position:absolute; z-index:20; top:50px; left:0; right:0; max-height:360px; overflow-y:auto; background:#ffffff; border:1px solid rgba(19,28,46,0.12); border-radius:14px; box-shadow:0 12px 32px rgba(19,28,46,0.14); display:flex; flex-direction:column;">
+                <sc-for list="{{ catalogueOptions }}" as="op" hint-placeholder-count="6">
+                  <div onClick="{{ op.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:12px 16px; border-bottom:1px solid rgba(19,28,46,0.06); background:{{ op.selected ? 'var(--agency-accent-soft)' : 'transparent' }};" style-hover="background:var(--surface-2);">
+                    <div style="font-size:14px; font-weight:600; color:var(--fg-1);">{{ op.label }}</div>
+                    <div style="font-size:12.5px; line-height:1.45; color:var(--fg-3); margin-top:2px;">{{ op.hint }}</div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ catalogueNoResults }}">
+                  <div style="padding:16px; font-size:13.5px; color:var(--fg-3);">No matching request found.</div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" disabled="{{ !cataloguePick }}" on-click="{{ openForm }}" hint-size="auto,44px" style="height:44px;">Create request</x-import>
+        </div>
+
+        <section data-screen-label="Progress" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-size:13px; font-weight:700; color:var(--agency-accent);">Step {{ formStepPos }} of {{ formStepTotal }} &middot; {{ formStepLabelNow }}</span>
+            <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">{{ formStepNextLabel }}</span>
+          </div>
+          <div style="height:6px; border-radius:999px; background:rgba(19,28,46,0.09); overflow:hidden;">
+            <div style="width:{{ formStepPercent }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
+          </div>
         </section>
 
         <nav aria-label="Breadcrumb" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; font-weight:600;">
@@ -345,19 +395,19 @@
     </sc-if>
 
     <sc-if value="{{ isTrack }}">
-      <section data-screen-label="My requests" style="display:flex; flex-direction:column; gap:clamp(16px,2.4vw,20px);">
+      <section data-screen-label="My requests" style="display: flex; flex-direction: column; gap: clamp(0px,2.4vw,20px); margin-top: 0;">
 
         <sc-if value="{{ noCaseOpen }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ false }}">
           <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-            <label style="flex:1 1 260px; min-width:0; position:relative; display:flex; align-items:center;">
-              <span style="position:absolute; left:14px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:17px;height:17px"></i></span>
-              <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search by case number, type or address" aria-label="Search your requests" style="width:100%; height:46px; padding:0 14px 0 42px; font-size:14px; font-family:var(--font-sans); color:var(--fg-1); background:#ffffff; border:1px solid var(--surface-border); border-radius:999px; outline:none;">
-            </label>
-            <span onClick="{{ toggleSort }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 17px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:13.5px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="{{ sortIcon }}" style="width:16px;height:16px"></i> {{ sortLabel }}</span>
-            <sc-if value="{{ isOutagesMode }}">
-              <span onClick="{{ newMenuAction }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:9px; height:46px; padding:0 18px; border-radius:999px; background:var(--agency-accent); color:#ffffff; font-size:14.5px; font-weight:600;" style-hover="background:var(--agency-accent-strong);">{{ newMenuLabel }}</span>
-            </sc-if>
+            <span onClick="{{ newMenuAction }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:9px; height:46px; padding:0 18px; border-radius:999px; background:var(--agency-accent); color:#ffffff; font-size:14.5px; font-weight:600;" style-hover="background:var(--agency-accent-strong);">{{ newMenuLabel }}</span>
           </div>
+          </sc-if>
+
+
+          <sc-if value="{{ showCurrentStatusHeading }}" hint-placeholder-val="{{ true }}">
+          <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1); margin-top:16px; padding-bottom:8px; border-bottom:1px solid rgba(19,28,46,0.10);">Requests in progress</h2>
+          </sc-if>
 
           <sc-if value="{{ showFilterBar }}">
           <div style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center;">
@@ -370,19 +420,24 @@
           </div>
           </sc-if>
 
-          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;">
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-top:16px;">
           <sc-for list="{{ visibleCases }}" as="c" hint-placeholder-count="4">
-            <div onClick="{{ c.onOpen }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(14px,2.5vw,18px); box-shadow:0 1px 4px rgba(19,28,46,0.05); overflow:hidden; display:flex; flex-direction:column; transition:var(--tr-surface);" style-hover="border-color:var(--agency-accent); box-shadow:0 8px 22px rgba(19,28,46,0.10); transform:translateY(-2px);">
+            <div onClick="{{ c.onOpen }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; background:#ffffff; border:1px solid {{ c.needsYou ? 'rgba(180,95,22,0.22)' : 'rgb(241,243,245)' }}; border-radius:clamp(14px,2.5vw,18px); box-shadow:0 1px 4px rgba(19,28,46,0.05); overflow:hidden; display:flex; flex-direction:column; transition:var(--tr-surface);" style-hover="border-color:var(--agency-accent); box-shadow:0 8px 22px rgba(19,28,46,0.10); transform:translateY(-2px);">
               <div style="padding:clamp(16px,3vw,20px); display:flex; flex-direction:column; gap:12px;">
                 <div style="display:flex; align-items:flex-start; gap:11px;">
                   <span style="flex:none; width:34px; height:34px; border-radius:10px; background:{{ c.chipBg }}; color:{{ c.chipFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ c.icon }}" style="width:17px;height:17px"></i></span>
                   <div style="flex:1; min-width:0;">
-                    <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-4);">{{ c.kind }} · {{ c.ref }}</div>
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-4);">{{ c.kind }} · Reference {{ c.ref }}</div>
                     <h4 style="font-size:14.5px; font-weight:700; line-height:1.4; color:var(--fg-1); margin-top:3px;">{{ c.title }}</h4>
                   </div>
                 </div>
 
-                <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:{{ c.chipBg }}; color:{{ c.chipFg }}; font-size:12px; font-weight:700;"><i data-lucide="{{ c.statusIcon }}" style="width:13px;height:13px"></i> {{ c.status }}</span>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span style="display:none; align-self:flex-start; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:{{ c.chipBg }}; color:{{ c.chipFg }}; font-size:12px; font-weight:700;"><i data-lucide="{{ c.statusIcon }}" style="width:13px;height:13px"></i> {{ c.status }}</span>
+                <sc-if value="{{ c.needsYou }}">
+                  <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:var(--status-warning); color:#ffffff; font-size:12px; font-weight:700;"><i data-lucide="circle-alert" style="width:13px;height:13px"></i> Action needed from you</span>
+                </sc-if>
+                </div>
 
                 <sc-if value="{{ c.needsYou }}">
                   <div style="background:var(--status-warning-bg); border:1px solid rgba(180,95,22,0.26); border-radius:12px; padding:11px 13px; display:flex; gap:10px; align-items:flex-start;">
@@ -548,18 +603,6 @@
               </div>
 
               <aside style="flex:1 1 min(280px, 100%); min-width:0; display:flex; flex-direction:column; gap:14px;">
-                <div style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:16px; overflow:hidden;">
-                  <div style="padding:14px 18px; border-bottom:1px solid rgba(19,28,46,0.08);">
-                    <h3 style="font-size:14.5px; font-weight:700; color:var(--fg-1);">What you submitted</h3>
-                  </div>
-                  <sc-for list="{{ detSubmitted }}" as="ds" hint-placeholder-count="4">
-                    <div style="padding:12px 18px; border-bottom:1px solid rgba(19,28,46,0.06); display:flex; flex-direction:column; gap:2px;">
-                      <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-4);">{{ ds.label }}</span>
-                      <span style="font-size:13.5px; font-weight:600; line-height:1.45; color:var(--fg-2);">{{ ds.value }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-
                 <div style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; gap:11px;">
                   <span style="font-size:14px; font-weight:700; color:var(--fg-1);">Updates go to</span>
                   <sc-for list="{{ detChannels }}" as="dc" hint-placeholder-count="3">
@@ -578,7 +621,7 @@
       <section data-screen-label="FAQ" style="display:flex; flex-direction:column; gap:clamp(16px,2.4vw,20px);">
         <label style="position:relative; display:flex; align-items:center;">
           <span style="position:absolute; left:16px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:18px;height:18px"></i></span>
-          <input value="{{ helpQuery }}" onChange="{{ onHelpQuery }}" placeholder="Search help — prepaid credit, new connection, high bill, reconnection" aria-label="Search help articles" style="width:100%; height:52px; padding:0 16px 0 46px; font-size:15px; font-family:var(--font-sans); color:var(--fg-1); background:#ffffff; border:1px solid var(--surface-border); border-radius:999px; outline:none;">
+          <input value="{{ helpQuery }}" onChange="{{ onHelpQuery }}" placeholder="Search help, prepaid credit, new connection, high bill, reconnection" aria-label="Search help articles" style="width:100%; height:52px; padding:0 16px 0 46px; font-size:15px; font-family:var(--font-sans); color:var(--fg-1); background:#ffffff; border:1px solid var(--surface-border); border-radius:999px; outline:none;">
         </label>
 
         <div role="group" aria-label="Filter help topics" style="display:flex; flex-wrap:wrap; gap:4px; padding:4px; border-radius:999px; background:var(--surface-4); align-self:flex-start;">
@@ -649,7 +692,7 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;intent&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{view:string, type?:string, ref?:string, n:number}&quot;},&quot;reportIntent&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{family:string, seq:number}&quot;},&quot;railWidth&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;intent&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{view:string, type?:string, ref?:string, n:number}&quot;},&quot;reportIntent&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{family:string, seq:number}&quot;},&quot;railWidth&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;back&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
 const SOFT = 'rgba(64,66,147,0.12)';
 const ACCENT = '#404293';
 
@@ -1073,15 +1116,28 @@ const FIELD_DEFS = {
 };
 
 const HELP = [
-  { id: 'h1', topic: 'Prepaid', icon: 'gauge', title: 'My prepaid meter will not accept a token', body: ['Enter the twenty digits again slowly — most rejections are a mistyped digit. If the meter shows "Reject", check the token was bought against this meter number and not a neighbour\'s.', 'If it still refuses, a technical service officer can issue a clearing code over the phone or on chat. That fixes most cases with no visit at all. A technician is sent only when the code does not work.'], action: 'prepaid-ciu-problem', actionLabel: 'Report this problem' },
-  { id: 'h2', topic: 'Prepaid', icon: 'circle-alert', title: 'What Error 5 means on a prepaid meter', body: ['Error 5 usually points to the customer interface unit rather than the meter itself. Nothing you can do at the keypad will clear it.', 'Report it and GPL routes it to the metering team, who will test or change the unit.'], action: 'prepaid-ciu-problem', actionLabel: 'Report this problem' },
-  { id: 'h3', topic: 'Connections', icon: 'house-plug', title: 'What you need to apply for a new connection', body: ['Proof of ownership or tenancy, valid photo identification, and an electrical inspection certificate for the wiring. A commercial application also needs the business registration and a load schedule from your electrician.', 'Photographs of the documents are accepted — you do not have to bring the originals unless GPL asks.'], action: 'new-res-application', actionLabel: 'Start an application' },
-  { id: 'h4', topic: 'Connections', icon: 'plug-zap', title: 'Getting reconnected after a disconnection', body: ['Clear the arrears in full, or agree a payment arrangement at a GPL office. Reconnection follows once the payment shows against your account, which can take a day for some payment channels.', 'If your power is off and you have paid, check your bill balance first — a supply off for non-payment is not a fault and will not be dispatched to a crew.'], action: 'reconnect-nonpayment', actionLabel: 'Request reconnection' },
-  { id: 'h5', topic: 'Billing', icon: 'receipt-text', title: 'Why a bill can be much higher than usual', body: ['The three common causes are an estimated reading later corrected, a change in how much you used, and a fault such as a water heater or pump running constantly.', 'Compare the reading on the bill against the reading on your meter now. If they do not agree, raise a billing query and GPL will check it.'], action: 'billing-query', actionLabel: 'Query a bill' },
-  { id: 'h6', topic: 'Billing', icon: 'smartphone', title: 'Why you might get two bills', body: ['Some customers appear twice in GPL\'s records — usually a name entered in the wrong field at some point, producing a second customer number.', 'Raise a billing query with both references and GPL will merge them. Keep paying the one you recognise in the meantime.'], action: 'billing-query', actionLabel: 'Query a bill' },
-  { id: 'h7', topic: 'Outages', icon: 'zap-off', title: 'How GPL prioritises outages', body: ['Anything fire-related is the highest priority GPL holds. Burst mains come next, then fallen or vehicle-hit poles, then other area outages, and finally single premises.', 'That is why a whole street can be restored before one house — the crew is sent where the most customers or the greatest danger is.'], action: 'outage', actionLabel: 'Report an outage' },
-  { id: 'h8', topic: 'Outages', icon: 'users', title: 'Why reporting an outage someone already reported still helps', body: ['GPL keeps one case per event, so your report is linked to the existing one rather than creating a second job. No second crew is sent.', 'The count of linked reports is one of the things GPL prioritises on, and linking means you get the updates directly rather than hearing it from a neighbour.'], action: 'outage', actionLabel: 'Report an outage' },
-  { id: 'h9', topic: 'Safety', icon: 'triangle-alert', title: 'A fallen wire or a leaning pole', body: ['Stay well clear — at least the length of a pole — and keep children and animals away. Assume every fallen wire is live.', 'Call 0800-475-4357 immediately. Do not wait for a form, and never photograph anything closer than you can safely stand.'] }
+  { id: 'h1', topic: 'Outages', icon: 'zap-off', title: 'How do I report an outage?', body: ['Go to Outages & faults and choose Scheduled Outage or Unexpected Outage, then follow the steps to describe what you are seeing.', 'You will get a reference number straight away that you can use to track progress.'], action: 'outage', reportFamily: 'danger', reportIssue: 'no-current-area', actionLabel: 'Report an outage' },
+  { id: 'h2', topic: 'Outages', icon: 'search', title: 'How can I check the status of a reported outage?', body: ['Open Outages & faults and select My outage reports. Each report shows its current stage, from reported through to restored.', 'You will also get an update whenever the status changes.'] },
+  { id: 'h3', topic: 'Outages', icon: 'users', title: 'What happens if an outage has already been reported in my area?', body: ['GPL keeps one case per event, so your report is linked to the existing one rather than creating a second job. No second crew is sent.', 'Linking your report means you get the updates directly rather than hearing it from a neighbour.'], action: 'outage', reportFamily: 'danger', reportIssue: 'no-current-area', actionLabel: 'Report an outage' },
+  { id: 'h4', topic: 'Outages', icon: 'calendar-clock', title: 'Where can I find planned outage information?', body: ['Scheduled outages GPL has announced in advance appear under Outages & faults, listed by area and date.', 'Choose Scheduled Outage when reporting to see if one is already planned near you.'] },
+  { id: 'h5', topic: 'Outages', icon: 'circle-check', title: 'How will I know when my outage has been resolved?', body: ['Your report status changes to Restored once supply is back, and you will get a notification through your chosen contact channel.', 'You can also check My outage reports at any time for the latest status.'] },
+  { id: 'h6', topic: 'Connections', icon: 'house-plug', title: 'How do I apply for a new connection?', body: ['Go to My requests, choose the Connections category, and follow the guided form for a residential, commercial or industrial connection.', 'You will get a reference number once submitted.'], action: 'new-res-application', actionLabel: 'Start an application' },
+  { id: 'h7', topic: 'Connections', icon: 'file-text', title: 'What information do I need for a new connection request?', body: ['Proof of ownership or tenancy, valid photo identification, and an electrical inspection certificate for the wiring. A commercial application also needs the business registration and a load schedule from your electrician.', 'Photographs of the documents are accepted — you do not have to bring the originals unless GPL asks.'], action: 'new-res-application', actionLabel: 'Start an application' },
+  { id: 'h8', topic: 'Connections', icon: 'search', title: 'How can I check the status of my connection request?', body: ['Open My requests to see every application you have raised, with its current stage and any next steps needed from you.'] },
+  { id: 'h9', topic: 'Meter Services', icon: 'gauge', title: 'How do I report a meter issue?', body: ['Go to My requests, choose Meter or prepaid problem, and describe what is happening — a rejected token, an error code, or a physical fault.'], action: 'prepaid-ciu-problem', actionLabel: 'Report this problem' },
+  { id: 'h10', topic: 'Meter Services', icon: 'wrench', title: 'How do I request a meter change?', body: ['Raise a request under Meter Services from My requests. GPL will assess whether a change, upgrade or prepaid conversion applies to your account.'] },
+  { id: 'h11', topic: 'Meter Services', icon: 'circle-alert', title: 'What should I do if I think my meter is not working correctly?', body: ['Note the reading and any error code shown, then report it under Meter Services. Do not open or tamper with the meter yourself.', 'A technical service officer can often clear simple faults remotely before a technician is sent.'], action: 'prepaid-ciu-problem', actionLabel: 'Report this problem' },
+  { id: 'h12', topic: 'Billing & Consumption', icon: 'receipt-text', title: 'Where can I view my bill?', body: ['Go to Bills from the dashboard to see your current and past bills, with the option to download each as a PDF.'] },
+  { id: 'h13', topic: 'Billing & Consumption', icon: 'chart-column', title: 'How can I view my electricity consumption?', body: ['Monthly consumption on your dashboard overview shows kWh used against your average for the last six billing months.'] },
+  { id: 'h14', topic: 'Billing & Consumption', icon: 'trending-up', title: 'Why is my electricity usage different from the previous period?', body: ['Usage changes with weather, occupancy, and appliances such as water heaters or pumps running longer than usual.', 'Compare the reading on your bill against your meter now — if they do not agree, raise a billing query.'], action: 'billing-query', actionLabel: 'Query a bill' },
+  { id: 'h15', topic: 'Billing & Consumption', icon: 'smartphone', title: 'How do I report a billing concern?', body: ['Raise a billing query from My requests with your account number and a short description of the issue. GPL will review and respond with next steps.'], action: 'billing-query', actionLabel: 'Query a bill' },
+  { id: 'h16', topic: 'Account & Portal Help', icon: 'user-round', title: 'How do I reset my MyGPL password?', body: ['Use "Forgot your password?" on the sign-in screen. GPL sends a reset code to the mobile number or email on your account.', 'If you no longer have access to either, visit any GPL office with a recent bill and photo identification.'] },
+  { id: 'h17', topic: 'Account & Portal Help', icon: 'settings-2', title: 'How do I update my contact details?', body: ['Go to Account and notifications from the dashboard to change your mobile number, email address, or how GPL contacts you.', 'Changes take effect immediately and apply to future bills and outage alerts.'] },
+  { id: 'h18', topic: 'Account & Portal Help', icon: 'hash', title: 'How do I find my GPL account number?', body: ['Your account number is printed on every GPL bill, near the customer and meter numbers. It also appears on your dashboard under Your details.'] },
+  { id: 'h19', topic: 'Account & Portal Help', icon: 'link', title: 'How do I link my GPL account to MyGPL?', body: ['During registration, enter the customer number, account number and meter number exactly as shown on a recent bill to link your account.', 'You can view a sample bill during registration if you are not sure which numbers to use.'] },
+  { id: 'h20', topic: 'Safety', icon: 'triangle-alert', title: 'What should I do if I see a fallen power line?', body: ['Stay well clear — at least the length of a pole — and keep children and animals away. Assume every fallen wire is live.', 'Call 0800-475-4357 immediately. Do not wait for a form, and never photograph anything closer than you can safely stand.'] },
+  { id: 'h21', topic: 'Safety', icon: 'megaphone', title: 'How do I report an electrical hazard?', body: ['Go to Outages & faults and choose Unexpected Outage, or call 0800-475-4357 directly for anything urgent — sagging wires, sparking, or a burning smell.'], action: 'outage', reportFamily: 'danger', reportIssue: 'fallen-pole', actionLabel: 'Report a hazard' },
+  { id: 'h22', topic: 'Safety', icon: 'shield-alert', title: 'What should I do if electrical equipment is damaged?', body: ['Do not touch or attempt to repair damaged equipment yourself. Keep others away and report it as a hazard so GPL can assess and make it safe.'] }
 ];
 
 const CASES = [
@@ -1098,11 +1154,11 @@ const CASES = [
     ]
   },
   {
-    ref: '3468', kind: 'Meter fault', type: 'request', title: 'Prepaid meter will not accept a token',
-    status: 'Awaiting you', stage: 1, opened: '30 Aug 2026, 14:40', eta: null,
+    ref: '3468', kind: 'Meter issue', type: 'request', title: 'Prepaid meter will not accept a token',
+    status: 'Action needed from you', stage: 1, opened: '30 Aug 2026, 14:40', eta: null,
     accent: 'var(--status-warning)', icon: 'gauge', chipBg: 'var(--status-warning-bg)', chipFg: 'var(--status-warning)', statusIcon: 'circle-alert',
     priority: 'P5 — single premises', team: 'Metering',
-    needsYou: true, needsTitle: 'GPL needs the token number from you',
+    needsYou: true, needsTitle: 'Please provide your token number so GPL can continue with your request.',
     needsText: 'The technical service officer needs the twenty-digit number of the token that was rejected, and the meter number printed on the front of the unit. The request pauses here until you send them — GPL will close it if nothing arrives by 6 September.',
     needsAction: 'Send the details', needsIcon: 'send-horizontal',
     submitted: [['Meter', 'Prepaid — 04 2938 117'], ['Problem', 'Will not accept a token'], ['Started', '30 August, evening'], ['Tried', 'Re-entered the token three times']],
@@ -1154,7 +1210,7 @@ const CASES = [
 ];
 
 const OUTAGE_STAGES = ['Reported', 'Confirmed', 'Crew assigned', 'Work in progress', 'Restored', 'Closed'];
-const REQUEST_STAGES = ['Received', 'Being assessed', 'Action scheduled', 'Work done', 'Closed'];
+const REQUEST_STAGES = ['Received', 'Being reviewed', 'Scheduled', 'Work completed', 'Closed'];
 
 const STAGE_ICONS = ['file-text', 'shield-check', 'truck', 'wrench', 'circle-check', 'archive'];
 const REQ_STAGE_ICONS = ['file-text', 'search-check', 'calendar-check', 'wrench', 'circle-check'];
@@ -1171,7 +1227,7 @@ class Component extends DCLogic {
 
   startType(id) {
     const fam = TYPES[id] ? TYPES[id].family : null;
-    this.setState({ tab: 'track', typeId: id, catFamily: fam, formStage: 'fill', values: {}, attached: {}, errors: {} });
+    this.setState({ tab: 'track', typeId: id, catFamily: fam, formStage: 'fill', values: {}, attached: {}, errors: {}, catalogueQuery: TYPES[id] ? TYPES[id].label : '', cataloguePick: id });
   }
 
 
@@ -1196,16 +1252,17 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const embedded = this.props.embedded === true;
+    const standaloneFlag = !embedded;
     const t = s.typeId ? TYPES[s.typeId] : null;
     const isOutagesMode = this.props.mode === 'outages';
     const isFaqMode = this.props.mode === 'faq';
 
     const tabDef = isFaqMode ? [] : isOutagesMode ? [
-      { id: 'status', label: 'Outages & faults' },
-      { id: 'track', label: 'My outage reports', count: CASES.filter(c => c.type === 'outage' && c.status !== 'Closed').length }
+      { id: 'status', label: 'Report an Issue' },
+      { id: 'track', label: 'Track My Reports' }
     ] : [
-      { id: 'track', label: 'My services', count: CASES.filter(c => c.type === 'request' && c.status !== 'Closed').length },
-      { id: 'closed', label: 'Closed', count: CASES.filter(c => c.type === 'request' && c.status === 'Closed').length }
+      { id: 'track', label: 'New Service Request', count: CASES.filter(c => c.type === 'request' && c.status !== 'Closed').length },
+      { id: 'closed', label: 'My Requests' }
     ];
     const activeTab = s.tab;
 
@@ -1276,20 +1333,29 @@ class Component extends DCLogic {
 
     // ---- track list
     const q = s.query.trim().toLowerCase();
-    const effectiveFilter = s.tab === 'closed' ? 'closed' : s.filter;
+    const effectiveFilter = s.filter;
+    const isClosedStyleTab = s.tab === 'closed' || (isOutagesMode && s.tab === 'track');
     let list = CASES.filter(c => {
       if (isOutagesMode) { if (c.type !== 'outage') return false; }
       else { if (c.type !== 'request') return false; }
-      if (effectiveFilter === 'needsyou' && !c.needsYou) return false;
-      if (effectiveFilter === 'closed' && c.status !== 'Closed') return false;
-      if (effectiveFilter !== 'closed' && effectiveFilter !== 'all' && c.status === 'Closed') return false;
+      if (isClosedStyleTab) {
+        if (effectiveFilter === 'inprogress' && c.status === 'Closed') return false;
+        if (effectiveFilter === 'closed' && c.status !== 'Closed') return false;
+      } else {
+        if (effectiveFilter === 'needsyou' && !c.needsYou) return false;
+        if (c.status === 'Closed') return false;
+      }
       if (!q) return true;
       return (c.ref + ' ' + c.title + ' ' + c.kind + ' ' + c.status).toLowerCase().indexOf(q) >= 0;
     });
     if (!s.sortNewest) list = list.slice().reverse();
 
     const scopedCases = CASES.filter(c => isOutagesMode ? c.type === 'outage' : c.type === 'request');
-    const filterDef = [
+    const filterDef = isClosedStyleTab ? [
+      { id: 'all', label: 'Everything', count: scopedCases.length },
+      { id: 'inprogress', label: 'In progress', count: scopedCases.filter(c => c.status !== 'Closed').length },
+      { id: 'closed', label: 'Closed', count: scopedCases.filter(c => c.status === 'Closed').length }
+    ] : [
       { id: 'all', label: 'Everything', count: scopedCases.length },
       { id: 'needsyou', label: 'Waiting on you', count: scopedCases.filter(c => c.needsYou).length }
     ];
@@ -1318,11 +1384,10 @@ class Component extends DCLogic {
           };
         }),
         facts: [
-          { label: 'Raised', value: c.opened, fg: 'var(--fg-2)' },
+          { label: 'Submitted', value: c.opened, fg: 'var(--fg-2)' },
           (c.restoredAt
             ? { label: 'Restored', value: c.restoredAt, fg: 'var(--fg-2)' }
-            : { label: c.type === 'outage' ? 'Estimated restoration' : 'GPL aims to complete by', value: c.eta || c.targetBy || 'Not yet available', fg: (c.eta || c.targetBy) ? 'var(--fg-2)' : 'var(--fg-4)' }),
-          { label: 'With', value: c.team, fg: 'var(--fg-2)' }
+            : { label: c.type === 'outage' ? 'Estimated restoration' : 'Expected completion', value: c.eta || c.targetBy || 'To be confirmed', fg: (c.eta || c.targetBy) ? 'var(--fg-2)' : 'var(--fg-4)' })
         ],
         onOpen: () => this.setState({ openRef: c.ref, copied: false })
       };
@@ -1375,7 +1440,8 @@ class Component extends DCLogic {
 
     return {
       zero: 0,
-      standalone: !embedded,
+      standalone: standaloneFlag,
+      showCatalogueBackBtn: standaloneFlag && (this.props.back ?? true),
       standaloneTitle: isOutagesMode ? 'Outages & faults' : 'Requests',
       rootMinHeight: embedded ? 'auto' : '100vh',
       headerPadding: embedded ? '20px 16px 0' : 'clamp(18px,2.6vw,24px) 16px 0',
@@ -1386,24 +1452,27 @@ class Component extends DCLogic {
         onPick: () => this.pick(x.id),
         fg: activeTab === x.id ? ACCENT : 'var(--fg-3)',
         border: activeTab === x.id ? ACCENT : 'transparent',
-        hasCount: !!x.count,
+        hasCount: !!x.count && (x.id !== 'track' || isOutagesMode),
         count: x.count || 0,
         countBg: activeTab === x.id ? SOFT : 'var(--surface-4)',
         countFg: activeTab === x.id ? ACCENT : 'var(--fg-3)'
       })),
 
+      showTabs: tabDef.length > 0 && !isFaqMode,
+      showHeaderBar: !embedded,
       isStatus: s.tab === 'status' && !isFaqMode,
       isProblem: s.tab === 'report' && !isFaqMode,
       isCatalogue: !isOutagesMode && s.tab === 'track' && !s.typeId && !isFaqMode,
       isCatalogueFamily: !isOutagesMode && s.tab === 'catalogueFamily' && !isFaqMode,
       isForm: !isOutagesMode && s.tab === 'track' && !!s.typeId && !isFaqMode,
       isTrack: ((s.tab === 'track' && !s.typeId) || s.tab === 'closed') && !isFaqMode,
+      showCurrentStatusHeading: !isOutagesMode && s.tab !== 'closed',
       isHelp: s.tab === 'help' || isFaqMode,
       isOutagesMode,
       isServicesMode: !isOutagesMode,
-      showFilterBar: !isOutagesMode && s.tab !== 'closed',
+      showFilterBar: isClosedStyleTab,
       reportScope: isOutagesMode ? 'outage' : 'meter',
-      trackTitle: isOutagesMode ? 'My outage reports' : 'My requests',
+      trackTitle: isOutagesMode ? 'My outage reports' : 'Requests in progress',
       trackHint: isOutagesMode ? 'Outages you have reported to GPL, with the reference number, status and expected restoration time.' : 'Service requests you have raised with GPL, open and closed, with the case number GPL works from.',
       newMenuLabel: isOutagesMode ? 'Report an outage or fault' : 'New request',
       reportIntent: s.presetIntent || this.props.reportIntent || null,
@@ -1412,9 +1481,10 @@ class Component extends DCLogic {
       railWidth: this.props.railWidth || (embedded ? '240px' : '0px'),
       // Outage/hazard reports live under Outages & faults now; hand off there.
       goProblem: () => window.dispatchEvent(new CustomEvent('gpl-goto-outages')),
-      jumpToReportFull: (familyId) => this.setState({ tab: 'report', presetIntent: { family: familyId, seq: Date.now() } }),
-      backFromReportFull: () => this.setState({ tab: isOutagesMode ? 'status' : 'track', presetIntent: null }),
-      backFromReportLabel: isOutagesMode ? 'Back to Outages & faults' : 'Back to My services',
+      jumpToReportFull: (familyId, issueId) => this.setState({ tab: 'report', presetIntent: issueId ? { family: familyId, issue: issueId, seq: Date.now() } : { family: familyId, seq: Date.now() } }),
+      backFromReportFull: () => window.dispatchEvent(new CustomEvent('gpl-report-back-request')),
+      backFromReportLabel: s.reportBackLabel || (isOutagesMode ? 'Back to Outages & faults' : 'Back to My services'),
+      reportFormOpen: !!s.reportFormOpen,
       kinds: [
         {
           id: 'problem', title: 'Something is wrong with my supply', cta: 'Report a problem',
@@ -1438,6 +1508,30 @@ class Component extends DCLogic {
         onPick: () => this.setState({ tab: 'catalogueFamily', catFamily: f.id })
       })),
       backToFamilies: () => this.setState({ tab: 'track', catFamily: null }),
+      catalogueBack: () => window.history.back(),
+      catalogueQuery: s.catalogueQuery || '',
+      catalogueClearDisplay: (s.catalogueQuery || '').length ? 'inline-flex' : 'none',
+      catalogueClear: () => this.setState({ catalogueQuery: '', catalogueOpen: false, cataloguePick: null }),
+      onCatalogueFocus: () => this.setState({ catalogueOpen: true }),
+      catalogueCloseDropdown: () => this.setState({ catalogueOpen: false }),
+      onCatalogueInput: (e) => this.setState({ catalogueQuery: e.target.value, catalogueOpen: true, cataloguePick: null }),
+      catalogueOpen: !!s.catalogueOpen,
+      cataloguePick: s.cataloguePick || null,
+      catalogueOptions: (() => {
+        const q = (s.catalogueQuery || '').trim().toLowerCase();
+        const all = Object.keys(TYPES).map(id => ({ id, label: TYPES[id].label, hint: TYPES[id].hint }));
+        const filtered = q ? all.filter(o => o.label.toLowerCase().includes(q) || o.hint.toLowerCase().includes(q)) : all;
+        return filtered.map(o => ({
+          label: o.label, hint: o.hint, selected: s.cataloguePick === o.id,
+          onPick: () => this.setState({ cataloguePick: o.id, catalogueQuery: o.label, catalogueOpen: false })
+        }));
+      })(),
+      catalogueNoResults: (() => {
+        const q = (s.catalogueQuery || '').trim().toLowerCase();
+        if (!q) return false;
+        return !Object.keys(TYPES).some(id => TYPES[id].label.toLowerCase().includes(q) || TYPES[id].hint.toLowerCase().includes(q));
+      })(),
+      openForm: () => { if (s.cataloguePick) this.startType(s.cataloguePick); },
       selectedFamily: (() => {
         const f = famDef.find(x => x.id === s.catFamily) || famDef[0];
         return {
@@ -1460,12 +1554,21 @@ class Component extends DCLogic {
       isFormFill: s.formStage === 'fill',
       isFormReview: s.formStage === 'review',
       isFormDone: s.formStage === 'done',
-      showFormAside: s.formStage !== 'done',
+      showFormAside: false,
       showFormBar: s.formStage !== 'done',
       formSteps: ['Choose a request', 'Your details', 'Check it', 'Submitted'].map((label, i) => {
         const idx = s.tab === 'catalogueFamily' ? 0 : (s.formStage === 'fill' ? 1 : (s.formStage === 'review' ? 2 : 3));
         return { label, bar: i <= idx ? ACCENT : 'rgba(19,28,46,0.12)', fg: i <= idx ? ACCENT : 'var(--fg-4)' };
       }),
+      formStepPos: (s.tab === 'catalogueFamily' ? 0 : (s.formStage === 'fill' ? 1 : (s.formStage === 'review' ? 2 : 3))) + 1,
+      formStepTotal: 4,
+      formStepLabelNow: ['Choose a request', 'Your details', 'Check it', 'Submitted'][s.tab === 'catalogueFamily' ? 0 : (s.formStage === 'fill' ? 1 : (s.formStage === 'review' ? 2 : 3))],
+      formStepNextLabel: (() => {
+        const idx = s.tab === 'catalogueFamily' ? 0 : (s.formStage === 'fill' ? 1 : (s.formStage === 'review' ? 2 : 3));
+        const labels = ['Choose a request', 'Your details', 'Check it', 'Submitted'];
+        return idx < labels.length - 1 ? 'Next: ' + labels[idx + 1] : 'Last: ' + labels[labels.length - 1];
+      })(),
+      formStepPercent: Math.round((((s.tab === 'catalogueFamily' ? 0 : (s.formStage === 'fill' ? 1 : (s.formStage === 'review' ? 2 : 3))) + 1) / 4) * 100) + '%',
       fields,
       docs, hasDocs: docList.length > 0,
       docsChip: attachedCount + ' of ' + docList.length + ' attached',
@@ -1489,7 +1592,7 @@ class Component extends DCLogic {
         if (s.formStage === 'review') this.setState({ formStage: 'fill' });
         else this.setState({ typeId: null });
       },
-      backToCatalogue: () => this.setState({ tab: 'catalogueFamily', typeId: null, formStage: 'fill' }),
+      backToCatalogue: () => this.setState({ tab: 'track', typeId: null, formStage: 'fill' }),
       doneRef: '3482',
       doneTarget: t ? t.target : '',
       doneSummary: t ? ('Your ' + t.short.toLowerCase() + ' is with GPL. Quote the case number below on any call, WhatsApp message or office visit about it.') : '',
@@ -1512,13 +1615,14 @@ class Component extends DCLogic {
       toggleSort: () => this.setState({ sortNewest: !s.sortNewest }),
       filters: filterDef.map(f => ({
         label: f.label, on: effectiveFilter === f.id, count: f.count, hasCount: f.count > 0,
-        onPick: () => this.setState({ tab: 'track', filter: f.id }),
+        onPick: () => this.setState({ filter: f.id }),
         bg: effectiveFilter === f.id ? '#ffffff' : 'transparent',
         fg: effectiveFilter === f.id ? ACCENT : 'var(--fg-3)',
         shadow: effectiveFilter === f.id ? '0 1px 3px rgba(19,28,46,0.14)' : 'none'
       })),
       resultCount: list.length === 1 ? '1 case' : list.length + ' cases',
       visibleCases,
+      trackCount: visibleCases.length,
       noResults: list.length === 0,
       emptyHint: q ? 'Try the case number on its own, or clear the search and use the filters.' : 'Nothing in this group right now.',
       goCatalogue: () => this.setState({ tab: 'track', kind: null, typeId: null, catFamily: null }),
@@ -1588,7 +1692,7 @@ class Component extends DCLogic {
       // help
       helpQuery: s.helpQuery,
       onHelpQuery: e => this.setState({ helpQuery: e.target.value }),
-      helpTopics: ['All', 'Connections', 'Billing', 'Outages', 'Safety'].map(x => ({
+      helpTopics: ['All', 'Outages', 'Connections', 'Meter Services', 'Billing & Consumption', 'Account & Portal Help', 'Safety'].map(x => ({
         label: x, on: s.helpTopic === x,
         onPick: () => this.setState({ helpTopic: x }),
         bg: s.helpTopic === x ? '#ffffff' : 'transparent',
@@ -1603,11 +1707,13 @@ class Component extends DCLogic {
         body: a.body.map(text => ({ text })),
         hasAction: !!a.action,
         actionLabel: a.actionLabel || '',
-        onAction: () => a.action && (a.action === 'outage'
-          ? window.dispatchEvent(new CustomEvent('gpl-goto-outages'))
-          : (isFaqMode
-              ? window.dispatchEvent(new CustomEvent('gpl-open-service-request', { detail: { type: a.action } }))
-              : this.startType(a.action)))
+        onAction: () => a.action && (a.reportFamily
+          ? window.dispatchEvent(new CustomEvent('gpl-goto-outages', { detail: { family: a.reportFamily, issue: a.reportIssue || null } }))
+          : (a.action === 'outage'
+              ? window.dispatchEvent(new CustomEvent('gpl-goto-outages'))
+              : (isFaqMode
+                  ? window.dispatchEvent(new CustomEvent('gpl-open-service-request', { detail: { type: a.action } }))
+                  : this.startType(a.action))))
       })),
       helpEmpty: helpList.length === 0,
 
@@ -1654,6 +1760,12 @@ class Component extends DCLogic {
       if (t && TYPES[t]) this.startType(t); else this.setState({ tab: 'new', kind: null, typeId: null });
     };
     window.addEventListener('gpl-open-service-request', this.onServiceReq);
+    this.onReportExit = () => this.setState({ tab: this.props.mode === 'outages' ? 'status' : 'track', presetIntent: null });
+    window.addEventListener('gpl-report-exit', this.onReportExit);
+    this.onBackLabel = (e) => this.setState({ reportBackLabel: e.detail.label });
+    window.addEventListener('gpl-report-back-label', this.onBackLabel);
+    this.onReportFormOpen = (e) => this.setState({ reportFormOpen: e.detail.open });
+    window.addEventListener('gpl-report-form-open', this.onReportFormOpen);
     this.applyIntent();
     this.icons();
   }
@@ -1663,6 +1775,9 @@ class Component extends DCLogic {
     window.removeEventListener('gpl-new-request-service', this.onNewRequest);
     window.removeEventListener('gpl-open-my-requests', this.onTrack);
     window.removeEventListener('gpl-open-service-request', this.onServiceReq);
+    window.removeEventListener('gpl-report-exit', this.onReportExit);
+    window.removeEventListener('gpl-report-back-label', this.onBackLabel);
+    window.removeEventListener('gpl-report-form-open', this.onReportFormOpen);
   }
   componentDidUpdate() { this.applyIntent(); this.icons(); this.syncFooter(); }
 
@@ -1674,7 +1789,7 @@ class Component extends DCLogic {
     this._intentN = it.n;
     if (it.view === 'track') this.setState({ tab: 'track', openRef: it.ref || null, filter: 'all', query: '' });
     else if (it.view === 'status') this.setState({ tab: 'status', kind: null, typeId: null });
-    else if (it.view === 'problem') this.setState({ tab: this.props.mode === 'outages' ? 'status' : 'report' });
+    else if (it.view === 'problem') this.setState({ tab: (this.props.mode === 'outages' && !(this.props.reportIntent && this.props.reportIntent.family && this.props.reportIntent.issue)) ? 'status' : 'report' });
     else if (it.view === 'form' && it.type && TYPES[it.type]) this.startType(it.type);
     else if (it.view === 'form') this.setState({ tab: 'track', kind: null, typeId: null, catFamily: null });
   }

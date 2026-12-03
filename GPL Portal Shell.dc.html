@@ -56,7 +56,7 @@
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;GPL indigo&quot;,&quot;Revenue blue&quot;,&quot;Finance emerald&quot;,&quot;Housing amber&quot;],&quot;default&quot;:&quot;GPL indigo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;inkTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Deep teal&quot;,&quot;Midnight navy&quot;,&quot;Graphite&quot;],&quot;default&quot;:&quot;Deep teal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;canvas&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cool grey&quot;,&quot;Warm paper&quot;,&quot;Bright white&quot;],&quot;default&quot;:&quot;Cool grey&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;GPL indigo&quot;,&quot;Revenue blue&quot;,&quot;Finance emerald&quot;,&quot;Housing amber&quot;],&quot;default&quot;:&quot;GPL indigo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;inkTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Deep teal&quot;,&quot;Midnight navy&quot;,&quot;Graphite&quot;],&quot;default&quot;:&quot;Deep teal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;canvas&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cool grey&quot;,&quot;Warm paper&quot;,&quot;Bright white&quot;],&quot;default&quot;:&quot;Cool grey&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Calm&quot;,&quot;Snappy&quot;,&quot;Playful&quot;],&quot;default&quot;:&quot;Snappy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Feel&quot;},&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Sharp&quot;,&quot;Soft (default)&quot;,&quot;Rounded&quot;],&quot;default&quot;:&quot;Soft (default)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Feel&quot;}}">
 // Single-page shell so the exported file can move between login, registration
 // and the dashboard without loading separate documents.
 const ROUTES = [
@@ -81,6 +81,12 @@ const INKS = {
   'Graphite': ['#1b1e24', '#262a31']
 };
 const CANVAS = { 'Cool grey': '#eef2f8', 'Warm paper': '#f5f1ea', 'Bright white': '#ffffff' };
+const MOTION = {
+  'Calm': { dur: '90ms', lift: '0px', press: '0.99', ease: 'ease-out' },
+  'Snappy': { dur: '160ms', lift: '-2px', press: '0.97', ease: 'cubic-bezier(0.16,1,0.3,1)' },
+  'Playful': { dur: '220ms', lift: '-4px', press: '0.95', ease: 'cubic-bezier(0.34,1.56,0.64,1)' }
+};
+const SHAPE = { 'Sharp': '4px', 'Soft (default)': null, 'Rounded': '26px' };
 
 class Component extends DCLogic {
   state = { screen: 'login' };
@@ -92,7 +98,24 @@ class Component extends DCLogic {
     const acc = ACCENTS[p.accent] || ACCENTS['GPL indigo'];
     const ink = INKS[p.inkTone] || INKS['Deep teal'];
     const canvas = CANVAS[p.canvas] || CANVAS['Cool grey'];
+    const m = MOTION[p.motion] || MOTION['Snappy'];
+    const shapeR = SHAPE[p.shape] !== undefined ? SHAPE[p.shape] : SHAPE['Soft (default)'];
+    const shapeCss = shapeR ? `
+      #dc-root section[data-screen-label], #dc-root [style*="border-radius:14px"], #dc-root [style*="border-radius: 14px"],
+      #dc-root [style*="border-radius:16px"], #dc-root [style*="border-radius: 16px"] { border-radius: ${shapeR} !important; }
+      #dc-root [role="button"], #dc-root button, #dc-root input, #dc-root [style*="border-radius:999px"], #dc-root [style*="border-radius: 999px"] { border-radius: ${shapeR === '4px' ? '4px' : shapeR} !important; }
+    ` : '';
     const css = `
+      #dc-root [role="button"], #dc-root button, #dc-root a, #dc-root .interactive, #dc-root input, #dc-root select {
+        transition: transform ${m.dur} ${m.ease}, box-shadow ${m.dur} ${m.ease}, background-color ${m.dur} ${m.ease}, border-color ${m.dur} ${m.ease}, color ${m.dur} ${m.ease} !important;
+      }
+      #dc-root [role="button"]:hover, #dc-root button:hover, #dc-root .interactive:hover {
+        transform: translateY(${m.lift});
+      }
+      #dc-root [role="button"]:active, #dc-root button:active, #dc-root .interactive:active {
+        transform: scale(${m.press});
+      }
+      ${shapeCss}
       #dc-root [style*="--agency-accent"] {
         --agency-accent: ${acc[0]} !important;
         --agency-accent-strong: ${acc[1]} !important;

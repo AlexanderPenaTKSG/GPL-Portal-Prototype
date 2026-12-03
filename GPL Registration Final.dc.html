@@ -23,14 +23,24 @@
     .stack-cta > * { width: 100%; }
     .stack-cta button { width: 100%; justify-content: center; }
   }
+  @media (max-width: 900px) {
+    .gpl-auth-shell { flex-direction: column; }
+    .gpl-auth-side { flex: none !important; min-width: 0 !important; width: 100%; height: auto !important; position: static !important; padding: 28px 24px !important; }
+    .gpl-auth-side .gpl-side-watermark { display: none; }
+    .gpl-auth-main { padding: 24px 20px !important; }
+  }
+  @media (max-width: 480px) {
+    .gpl-auth-side { padding: 22px 18px !important; }
+    .gpl-auth-main { padding: 20px 16px !important; }
+  }
 </style>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2d2e67"></rect><text x="50" y="62" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">GPL</text></svg></template>
 </helmet>
 
-<div style="--agency-accent:#2d2e67; --agency-accent-strong:#1d1e42; --agency-accent-soft:rgba(45,46,103,0.10); --agency-accent-ring:rgba(45,46,103,0.30); --agency-tint:#2d2e67; --agency-contrast:#ffffff; min-height:100vh; display:flex; flex-wrap:wrap; font-family:var(--font-sans);">
+<div class="gpl-auth-shell" style="--agency-accent:#2d2e67; --agency-accent-strong:#1d1e42; --agency-accent-soft:rgba(45,46,103,0.10); --agency-accent-ring:rgba(45,46,103,0.30); --agency-tint:#2d2e67; --agency-contrast:#ffffff; min-height:100vh; display:flex; flex-wrap:nowrap; font-family:var(--font-sans);">
 
-  <div style="flex:0 1 450px; min-width:390px; height:100vh; position:sticky; top:0; overflow:hidden; background:linear-gradient(180deg, rgb(29,30,66) 0%, rgb(45,46,103) 100%); display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,5vw,48px);">
-    <img src="uploads/coat-of-arms-watermark.png" alt="" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90%; max-width:380px; opacity:0.5; pointer-events:none; user-select:none;"/>
+  <div class="gpl-auth-side" style="flex:0 1 450px; min-width:390px; height:100vh; position:sticky; top:0; overflow:hidden; background:linear-gradient(180deg, rgb(29,30,66) 0%, rgb(45,46,103) 100%); display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,5vw,48px);">
+    <img class="gpl-side-watermark" src="uploads/coat-of-arms-watermark.png" alt="" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90%; max-width:380px; opacity:0.5; pointer-events:none; user-select:none;"/>
     <div style="position:relative; display:flex; flex-direction:column; gap:28px;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <span style="font-size:38px; font-weight:700; letter-spacing:-0.02em; line-height:1.12; color:#ffffff;">GPL</span>
@@ -39,7 +49,7 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:20px;">
         <div style="width:64px; height:3px; border-radius:2px; background:rgb(212,175,55);"></div>
-        <span style="font-size:clamp(17px,2vw,20px); font-weight:400; line-height:1.4; color:#ffffff; max-width:26ch;">Create your MyGPL account to manage bills and outages online.</span>
+        <span style="font-size:clamp(17px,2vw,20px); font-weight:400; line-height:1.4; color:#ffffff; max-width:26ch;">Create your MyGPL account to manage your account, view bills, report issues and access GPL services online.</span>
       </div>
     </div>
     <div style="position:relative; display:flex; align-items:center; gap:14px;">
@@ -50,7 +60,7 @@
     </div>
   </div>
 
-  <div ref="{{ setRightPanelRef }}" style="flex:1 1 640px; min-width:0; background:#ffffff; padding:clamp(24px,4vw,48px); display:flex; justify-content:center;">
+  <div ref="{{ setRightPanelRef }}" class="gpl-auth-main" style="flex:1 1 640px; min-width:0; background:#ffffff; padding:clamp(24px,4vw,48px); display:flex; justify-content:center;">
     <div style="width:100%; max-width:720px; display:flex; flex-direction:column; gap:24px;">
 
       <div style="display:flex; flex-direction:column; gap:6px;">
@@ -61,7 +71,7 @@
       <div style="display:flex; flex-direction:column; gap:8px; padding-bottom:16px; border-bottom:1px solid rgba(19,28,46,0.10);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <span style="font-size:13px; font-weight:700; color:var(--agency-accent);">Step 1 of 2 &middot; Your details</span>
-          <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">Next: Verify</span>
+          <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">Next: Verify your account</span>
         </div>
         <div style="height:6px; border-radius:999px; background:rgba(19,28,46,0.09); overflow:hidden;">
           <div style="width:50%; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
@@ -70,16 +80,19 @@
 
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
-          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-1)">Your account details</h2>
+          <div>
+            <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-1)">Find your GPL account</h2>
+            <p style="font-size:13.5px; line-height:1.5; color:var(--fg-3); margin-top:4px;">Enter the details exactly as they appear on your GPL bill.</p>
+          </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 16px; width: 100%">
-          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Customer number" required="{{ false }}" hint-size="100%,66px" error="{{ errCustomer }}">
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Customer number" required="{{ true }}" hint-size="100%,66px" error="{{ errCustomer }}">
             <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="user-round" placeholder="e.g. 118 4402" value="{{ vCustomer }}" on-change="{{ onCustomer }}" error="{{ errCustomer }}" hint-size="100%,44px"></x-import>
           </x-import>
-          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Account number" required="{{ false }}" hint-size="100%,66px" error="{{ errAccount }}">
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Account number" required="{{ true }}" hint-size="100%,66px" error="{{ errAccount }}">
             <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="hash" placeholder="e.g. 40 2938 1" value="{{ vAccount }}" on-change="{{ onAccount }}" error="{{ errAccount }}" hint-size="100%,44px"></x-import>
           </x-import>
-          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Meter number" required="{{ false }}" hint-size="100%,66px" error="{{ errMeter }}">
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Meter number" required="{{ true }}" hint-size="100%,66px" error="{{ errMeter }}">
             <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="gauge" placeholder="e.g. 7719042" value="{{ vMeter }}" on-change="{{ onMeter }}" error="{{ errMeter }}" hint-size="100%,44px"></x-import>
           </x-import>
         </div>
@@ -96,15 +109,15 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;">
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="First name" required="{{ false }}" hint-size="100%,28px" error="{{ errFirst }}">
+            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="First name" required="{{ true }}" hint-size="100%,28px" error="{{ errFirst }}">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" placeholder="First name" value="{{ vFirst }}" on-change="{{ onFirst }}" error="{{ errFirst }}" hint-size="100%,44px"></x-import>
             </x-import>
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Last name" required="{{ false }}" hint-size="100%,28px" error="{{ errLast }}">
+            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Last name" required="{{ true }}" hint-size="100%,28px" error="{{ errLast }}">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" placeholder="Last name" value="{{ vLast }}" on-change="{{ onLast }}" error="{{ errLast }}" hint-size="100%,44px"></x-import>
             </x-import>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;">
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Mobile number" required="{{ false }}" hint-size="100%,66px" error="{{ errMobile }}">
+            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Mobile number" required="{{ true }}" hint-size="100%,66px" error="{{ errMobile }}">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="smartphone" placeholder="+592 000 0000" value="{{ vMobile }}" on-change="{{ onMobile }}" error="{{ errMobile }}" hint-size="100%,44px"></x-import>
             </x-import>
             <div style="display:flex; flex-direction:column; justify-content:flex-start;">
@@ -124,7 +137,7 @@
           <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-1)">Create your login</h2>
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px">
-          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Email address" required="{{ false }}" hint-size="100%,66px" error="{{ errEmail }}">
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Email address" required="{{ true }}" hint-size="100%,66px" error="{{ errEmail }}">
             <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="mail" placeholder="you@example.gy" value="{{ vEmail }}" on-change="{{ onEmail }}" error="{{ errEmail }}" hint-size="100%,44px"></x-import>
           </x-import>
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;">
@@ -137,6 +150,7 @@
               </div>
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="lock" icon-right="eye" type="password" placeholder="Choose a password" value="{{ vPassword }}" on-change="{{ onPassword }}" error="{{ errPassword }}" hint-size="100%,44px"></x-import>
               <sc-if value="{{ errPassword }}"><span style="font-size:13px; font-weight:600; color:var(--status-error);">{{ errPassword }}</span></sc-if>
+              <span style="font-size:13px; line-height:1.5; color:var(--fg-3);">Your password must contain at least 8 characters, including an uppercase letter, lowercase letter and number.</span>
               <sc-if value="{{ passwordHint }}"><span style="font-size:13px; line-height:1.5; color:var(--fg-3);">{{ passwordHint }}</span></sc-if>
             </div>
             <div style="display:flex; flex-direction:column; gap:7px;">
@@ -152,10 +166,10 @@
             </div>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;">
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Security question" required="{{ false }}" hint-size="100%,66px">
+            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Security question" required="{{ true }}" hint-size="100%,66px">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Select" options="{{ questionOptions }}" hint-size="100%,44px"></x-import>
             </x-import>
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Security answer" required="{{ false }}" hint-size="100%,28px" error="{{ errAnswer }}">
+            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.FieldLabel" label="Security answer" required="{{ true }}" hint-size="100%,28px" error="{{ errAnswer }}">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Input" icon="key-round" placeholder="Your answer" value="{{ vAnswer }}" on-change="{{ onAnswer }}" error="{{ errAnswer }}" hint-size="100%,44px"></x-import>
             </x-import>
           </div>
@@ -164,21 +178,21 @@
             <div style="background:var(--surface-2); border:1px solid var(--surface-border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px;">
               <div>
                 <div style="font-size:14px; font-weight:600; color:var(--fg-1);">Paperless bills</div>
-                <p style="font-size:13px; line-height:1.5; color:var(--fg-3); margin-top:3px;">Your bill by email instead of a printed copy.</p>
+                <p style="font-size:13px; line-height:1.5; color:var(--fg-3); margin-top:3px;">Go paperless. Your GPL bills will be sent directly to your registered email address.</p>
               </div>
-              <div style="display:flex; gap:18px;">
-                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Radio" name="paperless" checked="{{ paperlessYes }}" on-change="{{ setPaperlessYes }}" label="Yes" hint-size="auto,24px"></x-import>
-                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Radio" name="paperless" checked="{{ paperlessNo }}" on-change="{{ setPaperlessNo }}" label="No" hint-size="auto,24px"></x-import>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Checkbox" checked="{{ paperlessYes }}" on-change="{{ togglePaperless }}" hint-size="20px,20px"></x-import>
+                <span onClick="{{ togglePaperless }}" style="cursor:pointer; font-size:14px; font-weight:600; color:var(--fg-1);">Yes, send paperless bills</span>
               </div>
             </div>
             <div style="background:var(--surface-2); border:1px solid var(--surface-border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px;">
               <div>
                 <div style="font-size:14px; font-weight:600; color:var(--fg-1);">Email consent</div>
-                <p style="font-size:13px; line-height:1.5; color:var(--fg-3); margin-top:3px;">Allow GPL to contact you by email about your service.</p>
+                <p style="font-size:13px; line-height:1.5; color:var(--fg-3); margin-top:3px;">GPL will keep you updated about your account and services through email and WhatsApp.</p>
               </div>
-              <div style="display:flex; gap:18px;">
-                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Radio" name="consent" checked="{{ consentYes }}" on-change="{{ setConsentYes }}" label="Yes" hint-size="auto,24px"></x-import>
-                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Radio" name="consent" checked="{{ consentNo }}" on-change="{{ setConsentNo }}" label="No" hint-size="auto,24px"></x-import>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Checkbox" checked="{{ consentYes }}" on-change="{{ toggleConsent }}" hint-size="20px,20px"></x-import>
+                <span onClick="{{ toggleConsent }}" style="cursor:pointer; font-size:14px; font-weight:600; color:var(--fg-1);">Yes, I consent</span>
               </div>
             </div>
           </div>
@@ -224,7 +238,7 @@
             <div style="padding:18px clamp(18px,4vw,28px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; justify-content:space-between; gap:16px;">
               <div>
                 <h3 style="font-size:20px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Sample bill</h3>
-                <p style="font-size:14px; color:var(--fg-3); margin-top:2px;">The three circled numbers are the ones you need.</p>
+                <p style="font-size:14px; color:var(--fg-3); margin-top:2px;">Use the highlighted areas below to find your Customer Number, Account Number and Meter Number on your GPL bill.</p>
               </div>
               <span onClick="{{ closeBill }}" style="cursor:pointer; color:var(--fg-4); display:inline-flex;"><i data-lucide="x" style="width:20px;height:20px"></i></span>
             </div>
@@ -252,7 +266,7 @@
 
       <div ref="{{ setFooterRef }}" style="{{ footerBarStyle }}">
         <div style="max-width:720px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-          <a href="GPL Login Final.dc.html" style="font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:7px;"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> Already have an account? Sign in</a>
+          <a href="GPL Login Final.dc.html" style="font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:7px;"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> Already have a MyGPL account? Sign in</a>
           <div class="stack-cta" style="flex:1 1 240px; display:flex; justify-content:flex-end; min-width:0;">
             <span onClick="{{ submit }}" style="display:inline-flex; cursor:pointer;">
               <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" size="lg" icon-right="arrow-right" hint-size="auto,50px">Continue</x-import>
@@ -285,14 +299,14 @@ function loadSaved() {
 }
 
 class Component extends DCLogic {
-  state = { paperless: 'yes', consent: 'yes', terms: false, modal: null, f: {}, errors: {}, shown: false };
+  state = { paperless: 'no', consent: 'no', terms: false, modal: null, f: {}, errors: {}, shown: false };
 
   componentDidMount() {
     const saved = loadSaved();
     const f = {};
     FIELDS.forEach(k => { f[k] = saved[k] || ''; });
     const returning = FIELDS.some(k => f[k]);
-    this.setState({ f: f, terms: !!saved.terms, paperless: saved.paperless || 'yes', consent: saved.consent || 'yes', returning: returning });
+    this.setState({ f: f, terms: !!saved.terms, paperless: saved.paperless || 'no', consent: saved.consent || 'no', returning: returning });
     let tries = 0;
     const hydrate = () => {
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
@@ -369,7 +383,7 @@ class Component extends DCLogic {
       errorHeading: count === 1 ? 'One detail still needs your attention' : count + ' details still need your attention',
       errorDetail: count ? 'Check the fields marked in red above, then choose Continue again.' : '',
       termsColor: errs.terms ? 'var(--status-error)' : 'var(--fg-2)',
-      passwordHint: !f.password && !errs.password ? 'Optional in this prototype. GPL never stores it on this device.' : '',
+      passwordHint: '',
       confirmHint: ''
     };
     FIELDS.forEach(k => {
@@ -380,19 +394,16 @@ class Component extends DCLogic {
     });
     return Object.assign(vals, {
       questionOptions: [
-        { value: 'q1', label: 'Name of your first school?' },
-        { value: 'q2', label: 'Mother\u2019s maiden name?' },
-        { value: 'q3', label: 'Community where you were born?' },
-        { value: 'q4', label: 'Name of your first pet?' }
+        { value: 'q1', label: 'What is the name of your favorite pet?' },
+        { value: 'q2', label: 'What is the name of your favorite sports team?' },
+        { value: 'q3', label: 'What is your favorite color?' },
+        { value: 'q4', label: 'What was the model of your first car?' },
+        { value: 'q5', label: 'In what city was your mother born?' }
       ],
       paperlessYes: s.paperless === 'yes',
-      paperlessNo: s.paperless === 'no',
-      setPaperlessYes: () => this.setState({ paperless: 'yes' }),
-      setPaperlessNo: () => this.setState({ paperless: 'no' }),
+      togglePaperless: () => this.setState({ paperless: s.paperless === 'yes' ? 'no' : 'yes' }),
       consentYes: s.consent === 'yes',
-      consentNo: s.consent === 'no',
-      setConsentYes: () => this.setState({ consent: 'yes' }),
-      setConsentNo: () => this.setState({ consent: 'no' }),
+      toggleConsent: () => this.setState({ consent: s.consent === 'yes' ? 'no' : 'yes' }),
       terms: s.terms,
       onTerms: () => this.setState({ terms: !s.terms }),
       modalOpen: !!s.modal,

@@ -31,7 +31,7 @@
       <div style="padding:13px 14px; background:#12132b; display:flex; align-items:center; gap:11px;">
         <span style="flex:none; width:36px; height:36px; border-radius:12px; background:rgba(255,255,255,0.14); display:inline-flex; align-items:center; justify-content:center; color:#c6c7e4;"><i data-lucide="{{ headerIcon }}" style="width:19px;height:19px"></i></span>
         <div style="flex:1; min-width:0;">
-          <div style="font-size:15px; font-weight:600; color:#ffffff;">GPL assistant</div>
+          <div style="font-size:15px; font-weight:600; color:#ffffff;">GPL Assistant</div>
           <div style="display:flex; align-items:center; gap:6px; margin-top:1px;">
             <span style="width:7px; height:7px; border-radius:999px; background:{{ headerDot }};"></span>
             <span style="font-size:12px; color:rgba(255,255,255,0.68);">{{ headerSub }}</span>
@@ -134,7 +134,7 @@
     </div>
   </sc-if>
 
-  <div onClick="{{ toggle }}" role="button" aria-label="{{ launcherLabel }}" style="width:60px; height:60px; border-radius:999px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 12px 30px rgba(64,66,147,0.34), 0 4px 10px rgba(19,28,46,0.12); position:relative; transition:var(--tr-control);" style-hover="background:var(--agency-accent-strong); transform:translateY(-3px);" style-active="transform:scale(0.94);">
+  <div onClick="{{ toggle }}" role="button" aria-label="{{ launcherLabel }}" style="display:none; width:60px; height:60px; border-radius:999px; background:var(--agency-accent); color:#ffffff; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 12px 30px rgba(64,66,147,0.34), 0 4px 10px rgba(19,28,46,0.12); position:relative; transition:var(--tr-control);" style-hover="background:var(--agency-accent-strong); transform:translateY(-3px);" style-active="transform:scale(0.94);">
     <span style="display:{{ bubbleDisplay }}; align-items:center; justify-content:center;"><i data-lucide="sparkles" style="width:24px;height:24px"></i></span>
     <span style="display:{{ chevronDisplay }}; align-items:center; justify-content:center;"><i data-lucide="chevron-down" style="width:25px;height:25px"></i></span>
     <sc-if value="{{ showBadge }}">
@@ -366,7 +366,7 @@ class Component extends DCLogic {
     pending: null,
     messages: [{
       id: 'm0', from: 'bot',
-      text: 'Hello. I am the GPL assistant.\n\nI can check your bill, outages, usage and requests — and start a payment, a report or a meter reading for you.'
+      text: 'Hi! How can I help you today?\n\nI can help you check outages, view your bills and electricity usage, track your requests, and find GPL services.'
     }]
   };
 
@@ -688,7 +688,7 @@ class Component extends DCLogic {
       toggle: () => { this.stopAll(); this.setState({ open: !s.open, seen: true, voiceOn: false, voiceState: 'off', listening: false, interim: '' }); },
 
       headerIcon: s.voiceOn ? 'audio-lines' : 'sparkles',
-      headerSub: s.voiceOn ? vs.title : 'Answers and acts on this account',
+      headerSub: s.voiceOn ? vs.title : 'Here to help with your GPL account and services',
       headerDot: s.voiceOn ? vs.dot : '#1f8a5b',
       voiceBarOn: s.voiceOn,
       voiceToggleIcon: s.voiceOn ? 'audio-lines' : 'mic',
@@ -741,7 +741,7 @@ class Component extends DCLogic {
           actions: actions,
           hasWho: true,
           who: bot
-            ? (m.kind === 'clarify' ? 'GPL assistant · needs a steer' : (m.warn ? 'GPL assistant · needs detail' : 'GPL assistant'))
+            ? (m.kind === 'clarify' ? 'GPL Assistant · needs a steer' : (m.warn ? 'GPL Assistant · needs detail' : 'GPL Assistant'))
             : 'You',
           canListen: bot && !!(m.text && m.text.length) && !m.streaming,
           listenIcon: s.speakingId === m.id ? 'square' : 'volume-2',

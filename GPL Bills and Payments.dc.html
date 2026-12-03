@@ -69,12 +69,13 @@
   <div style="width:100%; min-width:0; padding:clamp(20px,3vw,28px) 16px 72px;">
 
     <sc-if value="{{ isCurrent }}" hint-placeholder-val="{{ true }}">
-    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; min-width:0;">
+    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:stretch; min-width:0;">
 
       <div style="flex:999 1 min(480px, 100%); min-width:0; display:flex; flex-direction:column; gap:20px;">
 
-        <section data-screen-label="Current bill" style="border-radius:clamp(16px,3vw,20px); box-shadow:0 12px 30px rgba(19,28,46,0.16); overflow:hidden;">
-        <div style="background:rgb(8,24,30); padding:clamp(18px,2.4vw,22px) clamp(18px,2.4vw,24px); display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:stretch;">
+        <section data-screen-label="Current bill" style="flex:2 1 0; min-width:280px; display:flex; flex-direction:column; border-radius:clamp(16px,3vw,20px); box-shadow:0 12px 30px rgba(19,28,46,0.16); overflow:hidden;">
+        <div style="background:rgb(8,24,30); padding:clamp(18px,2.4vw,22px) clamp(18px,2.4vw,24px); display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between; flex:none;">
           <div style="flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
               <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.72);">Current bill</span>
@@ -91,7 +92,7 @@
           </div>
         </div>
 
-        <div style="background:#ffffff; border-top:1px solid rgba(19,28,46,0.10);">
+        <div style="background:#ffffff; border-top:1px solid rgba(19,28,46,0.10); flex:1; display:flex; flex-direction:column; justify-content:{{ breakdownJustify }};">
           <div onClick="{{ toggleBreakdown }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:16px clamp(16px,4vw,22px); display:flex; align-items:center; justify-content:space-between; gap:16px;">
             <div style="min-width:0;">
               <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">View breakdown</h2>
@@ -114,8 +115,7 @@
                 <span style="font-size:15px; font-weight:700; color:var(--fg-1);">Total due</span>
                 <span style="font-size:18px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">{{ balanceLabel }}</span>
               </div>
-              <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
-                <p style="flex:1 1 220px; min-width:0; font-size:12.5px; line-height:1.5; color:var(--fg-3);">Reading taken {{ readingBasis }}. If a line here does not look right, raise it and GPL checks the reading, the tariff and the payments received before answering.</p>
+              <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:flex-end;">
                 <span onClick="{{ disputeBill }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 16px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:13.5px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="message-square-warning" style="width:16px;height:16px"></i> This bill looks wrong</span>
               </div>
             </div>
@@ -127,21 +127,28 @@
           
         </sc-if>
 
-        <section data-screen-label="Payment history" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+        <section data-screen-label="Payment history" style="flex:1 1 0; min-width:260px; max-width:320px; display:flex; flex-direction:column; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
           <div style="padding:14px clamp(16px,4vw,22px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-            <h2 style="font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--fg-2);">Payment history</h2>
-            <span onClick="{{ goHistory }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; font-size:13.5px; font-weight:600; color:var(--agency-accent);">View all payments</span>
+            <h2 style="font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--fg-2);">Billing history</h2>
+            <span onClick="{{ goHistory }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; font-size:13.5px; font-weight:600; color:var(--agency-accent);">View all bills</span>
           </div>
-          <div class="gpl-bills-table {{ tableScrollClass }}" style="padding:{{ tablePadTop }} clamp(16px,4vw,22px) clamp(14px,3vw,18px); max-height:{{ tableMaxH }}; overflow:auto;">
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.DataTable" columns="{{ historyColumns }}" rows="{{ historyRows }}" hint-size="100%,220px"></x-import>
+          <div style="padding:12px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+            <sc-for list="{{ historyRows }}" as="row" hint-placeholder-count="3">
+              <div onClick="{{ row.onView }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; margin-bottom:4px;" style-hover="background:var(--surface-2);">
+                <span style="flex:none; width:40px; height:40px; border-radius:12px; background:var(--surface-4); color:var(--fg-2); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="file-text" style="width:19px;height:19px"></i></span>
+                <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                  <span style="font-size:15px; font-weight:600; color:var(--fg-1);">{{ row.period }}</span>
+                  <span style="font-size:13px; line-height:1.45; color:var(--fg-3);">{{ row.usage }} · billed {{ row.billDate }}</span>
+                </span>
+                <span style="flex:none; font-size:14px; font-weight:700; color:var(--fg-1);">{{ row.amount }}</span>
+              </div>
+            </sc-for>
           </div>
         </section>
-      </div>
-
-      <div style="flex:1 1 min(320px, 100%); min-width:0; max-width:100%; display:flex; flex-direction:column; gap:20px;">
+        </div>
 
         <sc-if value="{{ hasQuotation }}">
-          <section data-screen-label="Quotation awaiting payment" style="background:#ffffff; border:1px solid rgba(180,95,22,0.34); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+          <section data-screen-label="Quotation awaiting payment" style="display:none; background:#ffffff; border:1px solid rgba(180,95,22,0.34); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
             <div style="padding:14px clamp(16px,3vw,20px); background:var(--status-warning-bg); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; gap:12px;">
               <span style="flex:none; width:36px; height:36px; border-radius:11px; background:#ffffff; color:var(--status-warning); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="receipt" style="width:18px;height:18px"></i></span>
               <div style="flex:1; min-width:0;">
@@ -162,30 +169,7 @@
           </section>
         </sc-if>
 
-        <section data-screen-label="Billing preferences" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
-          <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08);">
-            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Billing preferences</h2>
-          </div>
-          <div style="display:flex; flex-direction:column;">
-            <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="3">
-              <div onClick="{{ p.onToggle }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:flex-start; gap:14px; padding:16px clamp(16px,3vw,20px); border-top:1px solid rgba(19,28,46,0.06);" style-hover="background:var(--surface-2);">
-                <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
-                  <span style="font-size:14.5px; font-weight:600; color:var(--fg-1);">{{ p.title }}</span>
-                  <span style="font-size:13px; line-height:1.5; color:var(--fg-3);">{{ p.hint }}</span>
-                </span>
-                <span style="flex:none; width:44px; height:26px; border-radius:999px; background:{{ p.trackBg }}; padding:3px; display:inline-flex; justify-content:{{ p.knobJustify }}; transition:background 180ms cubic-bezier(0.2,0.8,0.3,1);">
-                  <span style="width:20px; height:20px; border-radius:999px; background:#ffffff; box-shadow:0 1px 3px rgba(19,28,46,0.28);"></span>
-                </span>
-              </div>
-            </sc-for>
-          </div>
-          <sc-if value="{{ false }}">
-            <div style="border-top:1px solid rgba(19,28,46,0.06); padding:14px clamp(16px,3vw,20px) 18px; background:var(--surface-2); display:flex; gap:10px; align-items:flex-start;">
-              <span style="flex:none; color:var(--status-info); display:inline-flex; margin-top:1px;"><i data-lucide="info" style="width:16px;height:16px"></i></span>
-              <p style="font-size:13px; line-height:1.55; color:var(--fg-2);">AutoPay takes the full balance from your MMG wallet three days before the due date. GPL emails you the receipt each time.</p>
-            </div>
-          </sc-if>
-        </section><section data-screen-label="Bill prediction" style="background: #ffffff; border: 1px solid rgba(64,66,147,0.22); border-radius: clamp(16px,3vw,20px); box-shadow: 0 2px 8px rgba(19,28,46,0.06); overflow: hidden; width: 100%">
+        <section data-screen-label="Bill prediction" style="display: none; background: #ffffff; border: 1px solid rgba(64,66,147,0.22); border-radius: clamp(16px,3vw,20px); box-shadow: 0 2px 8px rgba(19,28,46,0.06); overflow: hidden; width: 100%">
             <div style="padding:16px clamp(16px,4vw,22px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--agency-accent-soft);">
               <span style="flex:none; width:36px; height:36px; border-radius:11px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="sparkles" style="width:18px;height:18px"></i></span>
               <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Estimate for August 2026</h2><div style="min-width:0; flex:1 1 auto;">
@@ -250,6 +234,33 @@
         
 
       </div>
+
+      <section data-screen-label="Billing preferences" style="display:none; flex:0 1 320px; min-width:280px; flex-direction:column; background:#ffffff; border:1px solid var(--agency-accent-ring); border-radius:clamp(18px,3vw,24px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+          <div style="padding:16px clamp(16px,3vw,20px); background:var(--agency-accent-soft); border-bottom:1px solid var(--agency-accent-ring); display:flex; align-items:center; gap:10px;">
+            <span style="flex:none; width:32px; height:32px; border-radius:10px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="sliders-horizontal" style="width:16px;height:16px"></i></span>
+            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Billing preferences</h2>
+          </div>
+          <div style="display:flex; flex-direction:column; flex:1;">
+            <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.onToggle }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:flex-start; gap:14px; padding:16px clamp(16px,3vw,20px); border-top:1px solid rgba(19,28,46,0.06);" style-hover="background:var(--surface-2);">
+                <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
+                  <span style="font-size:14.5px; font-weight:600; color:var(--fg-1);">{{ p.title }}</span>
+                  <span style="font-size:13px; line-height:1.5; color:var(--fg-3);">{{ p.hint }}</span>
+                </span>
+                <span style="flex:none; width:44px; height:26px; border-radius:999px; background:{{ p.trackBg }}; padding:3px; display:inline-flex; justify-content:{{ p.knobJustify }}; transition:background 180ms cubic-bezier(0.2,0.8,0.3,1);">
+                  <span style="width:20px; height:20px; border-radius:999px; background:#ffffff; box-shadow:0 1px 3px rgba(19,28,46,0.28);"></span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ false }}">
+            <div style="border-top:1px solid rgba(19,28,46,0.06); padding:14px clamp(16px,3vw,20px) 18px; background:var(--surface-2); display:flex; gap:10px; align-items:flex-start;">
+              <span style="flex:none; color:var(--status-info); display:inline-flex; margin-top:1px;"><i data-lucide="info" style="width:16px;height:16px"></i></span>
+              <p style="font-size:13px; line-height:1.55; color:var(--fg-2);">AutoPay takes the full balance from your MMG wallet three days before the due date. GPL emails you the receipt each time.</p>
+            </div>
+          </sc-if>
+        </section>
+
     </div>
     </sc-if>
 
@@ -261,11 +272,11 @@
           <span onClick="{{ dismissNote }}" role="button" tabIndex="{{ zero }}" style="flex:none; cursor:pointer; color:var(--fg-3); display:inline-flex;"><i data-lucide="x" style="width:16px;height:16px"></i></span>
         </div>
       </sc-if>
-      <section data-screen-label="All payments" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+      <section data-screen-label="All bills" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
         <div style="padding:16px clamp(16px,4vw,22px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
           <div style="min-width:0;">
-            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">All payments</h2>
-            <p style="font-size:13px; color:var(--fg-3); margin-top:2px;">{{ paidTotal }} paid in the last 12 months.</p>
+            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">All bills</h2>
+            <p style="font-size:13px; color:var(--fg-3); margin-top:2px;">{{ allBillsCount }} bills in the last 12 months.</p>
           </div>
           <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" variant="secondary" size="sm" icon="download" hint-size="auto,38px">Download statement</x-import>
         </div>
@@ -502,13 +513,46 @@
     </sc-if>
 
   </div>
+
+  <sc-if value="{{ viewBillOpen }}">
+    <div style="position:fixed; inset:0; background:rgba(8,24,30,0.55); display:flex; align-items:center; justify-content:center; padding:20px; z-index:200;" onClick="{{ closeViewBill }}">
+      <div role="dialog" aria-modal="{{ true }}" style="width:100%; max-width:520px; max-height:88vh; overflow:auto; background:#ffffff; border-radius:20px; box-shadow:0 24px 60px rgba(8,24,30,0.34);" onClick="{{ stopProp }}">
+        <div style="background:rgb(8,24,30); padding:20px 22px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px;">
+          <div>
+            <span style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.72);">Bill — {{ viewBillPeriod }}</span>
+            <div style="font-size:28px; font-weight:700; letter-spacing:-0.02em; color:#ffffff; margin-top:6px;">{{ viewBillAmount }}</div>
+            <p style="font-size:12.5px; color:rgba(255,255,255,0.62); margin-top:6px;">Bill date {{ viewBillDate }} · Account {{ viewBillAccount }}</p>
+          </div>
+          <span onClick="{{ closeViewBill }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; color:rgba(255,255,255,0.72); display:inline-flex;"><i data-lucide="x" style="width:20px;height:20px"></i></span>
+        </div>
+        <div style="padding:6px 22px 4px;">
+          <sc-for list="{{ viewBillLines }}" as="line" hint-placeholder-count="4">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid rgba(19,28,46,0.06);">
+              <span style="min-width:0; display:flex; flex-direction:column; gap:2px;">
+                <span style="font-size:14.5px; font-weight:600; color:var(--fg-1);">{{ line.label }}</span>
+                <span style="font-size:12.5px; color:var(--fg-3);">{{ line.detail }}</span>
+              </span>
+              <span style="flex:none; font-size:14.5px; font-weight:600; color:var(--fg-1);">{{ line.amount }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0 18px;">
+            <span style="font-size:15px; font-weight:700; color:var(--fg-1);">Total due</span>
+            <span style="font-size:18px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">{{ viewBillAmount }}</span>
+          </div>
+        </div>
+        <div style="padding:0 22px 22px; display:flex; justify-content:flex-end;">
+          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" variant="secondary" size="sm" icon="download" hint-size="auto,38px">Download PDF</x-import>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 </div>
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showPrediction&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;historyRowCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:4,&quot;min&quot;:2,&quot;max&quot;:8,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;openTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;current&quot;,&quot;history&quot;,&quot;pay&quot;,&quot;other&quot;],&quot;default&quot;:&quot;current&quot;,&quot;tsType&quot;:&quot;'current' | 'history' | 'pay' | 'other'&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;openNonce&quot;:{&quot;editor&quot;:null,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;},&quot;railWidth&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;240px&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onPayState&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;(s: { locked: boolean; dirty: boolean }) =&gt; void&quot;},&quot;resetPayNonce&quot;:{&quot;editor&quot;:null,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;}}">
 const TABS = [
   { id: 'current', label: 'Current bill', icon: 'file-text' },
-  { id: 'history', label: 'Payment history', icon: 'history' }
+  { id: 'history', label: 'Bill history', icon: 'history' }
 ];
 
 const ME = { name: 'Rennica Barnwell', account: '40 2938 1', meter: 'GPL-88 4120', address: 'Lot 22 Sheriff Street, Georgetown', month: 'July 2026', due: '27 August 2026', amount: 17728 };
@@ -520,6 +564,18 @@ const DIRECTORY = [
 ];
 
 const money = (n) => 'G$ ' + n.toLocaleString('en-US');
+const BILLS = [
+  { period: 'Jul 2026', billDate: '04 Aug 2026', usage: '351 kWh', amount: 'G$ 17,728' },
+  { period: 'Jun 2026', billDate: '04 Jul 2026', usage: '348 kWh', amount: 'G$ 19,559' },
+  { period: 'May 2026', billDate: '04 Jun 2026', usage: '346 kWh', amount: 'G$ 16,204' },
+  { period: 'Apr 2026', billDate: '04 May 2026', usage: '332 kWh', amount: 'G$ 15,880' },
+  { period: 'Mar 2026', billDate: '04 Apr 2026', usage: '340 kWh', amount: 'G$ 14,930' },
+  { period: 'Feb 2026', billDate: '04 Mar 2026', usage: '350 kWh', amount: 'G$ 15,412' },
+  { period: 'Jan 2026', billDate: '04 Feb 2026', usage: '365 kWh', amount: 'G$ 16,880' },
+  { period: 'Dec 2025', billDate: '04 Jan 2026', usage: '378 kWh', amount: 'G$ 18,204' },
+  { period: 'Nov 2025', billDate: '04 Dec 2025', usage: '335 kWh', amount: 'G$ 15,097' }
+];
+
 const norm = (v) => String(v || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
 
 const HISTORY = [
@@ -680,6 +736,13 @@ class Component extends DCLogic {
       ),
       React.createElement('span', { style: { fontSize: '12px', color: 'var(--fg-4)', whiteSpace: 'nowrap', paddingLeft: '2px' } }, 'Account ' + (row.payeeAccount || ''))
     );
+  }
+
+  billCell(row) {
+    const NS = window.GuyanaDesignSystem_c46a8c || {};
+    const props = { variant: 'secondary', size: 'sm', onClick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ viewBillRow: row }); } };
+    if (NS.Button) return React.createElement(NS.Button, props, 'View bill');
+    return React.createElement('button', { onClick: props.onClick, style: { padding: '6px 12px', borderRadius: '999px', border: '1px solid var(--surface-border)', background: '#ffffff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' } }, 'View bill');
   }
 
   receiptCell(row) {
@@ -855,6 +918,7 @@ class Component extends DCLogic {
       openPay: () => this.setState(p => ({ tab: 'pay', method: p.defaultMethod })),
 
       breakdownOpen: s.breakdown,
+      breakdownJustify: s.breakdown ? 'flex-start' : 'center',
       breakdownChevron: s.breakdown ? 'rotate(180deg)' : 'rotate(0deg)',
       toggleBreakdown: () => this.setState(p => ({ breakdown: !p.breakdown })),
       // Derived from this connection's balance so the lines always add up to it.
@@ -866,7 +930,6 @@ class Component extends DCLogic {
           { label: 'Energy charge', detail: kwh + ' kWh at G$ ' + (net / kwh).toFixed(2) + ' per kWh', amount: money(net) },
           { label: 'Fixed monthly charge', detail: 'Residential single-phase service', amount: money(fixed) },
           { label: 'VAT', detail: '14% on ' + money(net + fixed), amount: money(vat) },
-          { label: 'Outage credit', detail: 'Case 3402 · supply off 8h 36m on 28 August', amount: '− G$ 1,240' },
           { label: 'Previous balance', detail: 'Paid in full last month', amount: 'G$ 0' }
         ];
       })(),
@@ -885,16 +948,45 @@ class Component extends DCLogic {
       showPrediction: this.props.showPrediction ?? true,
 
       historyColumns: [
-        { key: 'month', label: 'Billing month' },
-        { key: 'paid', label: 'Paid on' },
-        { key: 'paidFor', label: 'Paid for', render: (row) => this.paidForCell(row) },
-        { key: 'method', label: 'Method' },
+        { key: 'period', label: 'Billing period' },
+        { key: 'billDate', label: 'Bill date' },
+        { key: 'usage', label: 'Usage' },
         { key: 'amount', label: 'Amount', align: 'right' },
-        { key: 'receipt', label: 'Receipt', align: 'center', render: (row) => this.receiptCell(row) }
+        { key: 'view', label: '', align: 'center', render: (row) => this.billCell(row) }
       ],
-      historyRows: rows.slice(0, histN),
-      allHistoryRows: rows,
+      historyRows: [
+        { period: 'Jul 2026', billDate: '04 Aug 2026', usage: '351 kWh', amount: 'G$ 17,728' },
+        { period: 'Jun 2026', billDate: '04 Jul 2026', usage: '348 kWh', amount: 'G$ 19,559' },
+        { period: 'May 2026', billDate: '04 Jun 2026', usage: '346 kWh', amount: 'G$ 16,204' },
+        { period: 'Apr 2026', billDate: '04 May 2026', usage: '341 kWh', amount: 'G$ 17,050' },
+        { period: 'Mar 2026', billDate: '04 Apr 2026', usage: '320 kWh', amount: 'G$ 15,984' },
+        { period: 'Feb 2026', billDate: '04 Mar 2026', usage: '334 kWh', amount: 'G$ 16,684' }
+      ].map((row) => ({ ...row, onView: () => this.setState({ viewBillRow: row }) })),
+      allHistoryRows: BILLS,
+      allBillsCount: BILLS.length,
       paidTotal: money(paidSum),
+
+      viewBillOpen: !!s.viewBillRow,
+      viewBillPeriod: s.viewBillRow ? s.viewBillRow.period : '',
+      viewBillDate: s.viewBillRow ? s.viewBillRow.billDate : '',
+      viewBillUsage: s.viewBillRow ? s.viewBillRow.usage : '',
+      viewBillAmount: s.viewBillRow ? s.viewBillRow.amount : '',
+      viewBillAccount: this.props.connAcct ?? ME.account,
+      viewBillLines: (() => {
+        if (!s.viewBillRow) return [];
+        const kwhVal = parseInt(s.viewBillRow.usage, 10) || 0;
+        const total = Number(String(s.viewBillRow.amount).replace(/[^0-9]/g, '')) || 0;
+        const fixed = 844;
+        const net = Math.round((total - fixed) / 1.14);
+        const vat = total - fixed - net;
+        return [
+          { label: 'Energy charge', detail: kwhVal + ' kWh at G$ ' + (kwhVal ? (net / kwhVal).toFixed(2) : '0.00') + ' per kWh', amount: money(net) },
+          { label: 'Fixed monthly charge', detail: 'Residential single-phase service', amount: money(fixed) },
+          { label: 'VAT', detail: '14% on ' + money(net + fixed), amount: money(vat) }
+        ];
+      })(),
+      closeViewBill: () => this.setState({ viewBillRow: null }),
+      stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
 
       methods: this.methodList(),
       methodCount: this.methodList().length + ' saved',

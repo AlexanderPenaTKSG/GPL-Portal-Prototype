@@ -72,63 +72,74 @@
       <section data-screen-label="Service status" style="display:flex; flex-direction:column; gap:clamp(18px,2.6vw,22px);">
         <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px;">
           <div style="flex:1 1 320px; min-width:0;">
-            <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">Service at your address</h2>
-            <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Everything affecting {{ statusAddress }}, whether or not you reported it.</p>
+            <h2 style="display:flex; align-items:center; gap:10px; font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1); padding-bottom:8px; border-bottom:1px solid rgba(19,28,46,0.10);">Current Outages &amp; Reports<span style="display:none; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--agency-accent-soft); color:var(--agency-accent); font-size:12.5px; font-weight:700;">{{ statusTotalCount }}</span></h2>
           </div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px; min-width:0;">
 
-          <section data-screen-label="Happening now" style="flex:3 1 min(420px, 100%); min-width:0; display:flex; flex-direction:column; gap:14px;">
+          <section data-screen-label="Happening now" style="flex:1 1 100%; min-width:0; display:flex; flex-direction:row; flex-wrap:wrap; gap:14px;">
             <sc-for list="{{ activeOutages }}" as="o" hint-placeholder-count="2">
-              <div style="overflow:hidden; background:#ffffff; border:1px solid {{ o.cardBorder }}; box-shadow:{{ o.cardRing }}; border-radius:clamp(16px,3vw,20px); display:flex; flex-direction:column;">
+              <div style="flex:1 1 min(300px, 100%); min-width:280px; overflow:hidden; background:#ffffff; border:1px solid {{ o.cardBorder }}; box-shadow:{{ o.cardRing }}; border-radius:clamp(16px,3vw,20px); display:flex; flex-direction:column;">
                 <div style="flex:none; height:4px; background:{{ o.accent }};"></div>
-                <div style="padding:clamp(18px,3vw,22px) clamp(18px,3vw,24px); display:flex; flex-direction:column; gap:16px;">
-                  <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;">
-                    <span style="flex:none; width:44px; height:44px; border-radius:12px; background:{{ o.accent }}; color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ o.icon }}" style="width:22px;height:22px"></i></span>
-                    <div style="flex:1 1 200px; min-width:0;">
-                      <div style="font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:{{ o.chipFg }};">{{ o.eyebrow }}</div>
-                      <h4 style="font-size:17.5px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1); margin-top:5px;">{{ o.title }}</h4>
+                <div style="flex:1; padding:clamp(16px,3vw,20px); display:flex; flex-direction:column; gap:12px;">
+                  <div style="display:flex; align-items:flex-start; gap:11px;">
+                    <span style="flex:none; width:34px; height:34px; border-radius:10px; background:{{ o.chipBg }}; color:{{ o.chipFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ o.icon }}" style="width:17px;height:17px"></i></span>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-4);">{{ o.eyebrow }} · {{ o.ref }}</div>
+                      <h4 style="font-size:14.5px; font-weight:700; line-height:1.4; color:var(--fg-1); margin-top:3px;">{{ o.title }}</h4>
                     </div>
-                    <span style="flex:none; margin-top:6px; display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:999px; background:{{ o.chipBg }}; color:{{ o.chipFg }}; font-size:12.5px; font-weight:700; white-space:nowrap;"><i data-lucide="{{ o.statusIcon }}" style="width:14px;height:14px"></i> {{ o.status }}</span>
                   </div>
 
-                  <p style="font-size:15px; line-height:1.6; color:var(--fg-2); text-wrap:pretty;">{{ o.detail }}</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:{{ o.chipBg }}; color:{{ o.chipFg }}; font-size:12px; font-weight:700;"><i data-lucide="{{ o.statusIcon }}" style="width:13px;height:13px"></i> {{ o.status }}</span>
+                    <sc-if value="{{ o.isMajor }}">
+                      <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:var(--status-error); color:#ffffff; font-size:12px; font-weight:700;"><i data-lucide="megaphone" style="width:13px;height:13px"></i> Major outage</span>
+                    </sc-if>
+                  </div>
 
                   <sc-if value="{{ o.isMajor }}">
-                    <div style="background:rgba(196,61,61,0.07); border:1px solid rgba(196,61,61,0.26); border-radius:12px; padding:13px 15px; display:flex; gap:11px; align-items:flex-start;">
-                      <span style="flex:none; color:var(--status-error); margin-top:1px;"><i data-lucide="megaphone" style="width:17px;height:17px"></i></span>
-                      <div style="flex:1; min-width:0;">
-                        <div style="font-size:13.5px; font-weight:700; color:var(--fg-1);">GPL is handling this as a major incident</div>
-                        <p style="font-size:13px; line-height:1.55; color:var(--fg-2); margin-top:3px;">Updates are issued on a fixed cadence whether or not anything has changed. <strong>Next update {{ o.nextUpdate }}.</strong></p>
-                      </div>
+                    <div style="background:var(--status-error-bg); border:1px solid rgba(190,42,52,0.26); border-radius:12px; padding:11px 13px; display:flex; gap:10px; align-items:flex-start;">
+                      <span style="flex:none; color:var(--status-error); margin-top:1px;"><i data-lucide="circle-alert" style="width:16px;height:16px"></i></span>
+                      <span style="flex:1; min-width:0; font-size:13px; line-height:1.5; font-weight:600; color:var(--fg-1);">Next update expected {{ o.nextUpdate }}.</span>
                     </div>
                   </sc-if>
 
-                  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <div style="display:flex; flex-wrap:wrap; gap:14px;">
                     <sc-for list="{{ o.facts }}" as="fx" hint-placeholder-count="3">
-                      <div style="flex:1 1 min(150px, 100%); min-width:0; background:var(--surface-2); border-radius:12px; padding:11px 13px; display:flex; flex-direction:column; gap:3px;">
-                        <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-4);">{{ fx.label }}</span>
-                        <span style="font-size:14px; font-weight:700; color:var(--fg-1);">{{ fx.value }}</span>
-                      </div>
+                      <span style="display:flex; flex-direction:column; gap:2px;">
+                        <span style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-4);">{{ fx.label }}</span>
+                        <span style="font-size:13px; font-weight:600; color:var(--fg-2);">{{ fx.value }}</span>
+                      </span>
                     </sc-for>
                   </div>
 
-                  <sc-if value="{{ o.hasConfirm }}">
-                    <div style="padding-top:14px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end;">
+                  <sc-if value="{{ o.hasStages }}">
+                  <div style="width:100%; margin-top:auto; display:flex; align-items:flex-start; padding-top:12px; border-top:1px solid rgba(19,28,46,0.08);">
+                    <sc-for list="{{ o.steps }}" as="st" hint-placeholder-count="4">
+                      <div style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                        <div style="width:100%; display:flex; align-items:center;">
+                          <span style="flex:1; height:2px; background:{{ st.lineBefore }};"></span>
+                          <span style="flex:none; width:18px; height:18px; border-radius:999px; background:{{ st.dotBg }}; color:{{ st.dotFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ st.icon }}" style="width:11px;height:11px"></i></span>
+                          <span style="flex:1; height:2px; background:{{ st.line }};"></span>
+                        </div>
+                        <span style="font-size:11px; font-weight:{{ st.weight }}; line-height:1.3; text-align:center; color:{{ st.fg }};">{{ st.label }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  </sc-if>
+
+                  <div style="padding-top:12px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end;">
+                    <sc-if value="{{ o.hasConfirm }}">
                       <div onClick="{{ confirmAffected }}" role="button" tabIndex="{{ zero }}" aria-pressed="{{ affectedConfirmed }}" title="{{ affectedTitle }}" style="cursor:{{ affectedCursor }}; flex:none; display:inline-flex; align-items:center; gap:9px; height:42px; padding:0 18px; border-radius:999px; background:{{ affectedBg }}; border:1px solid {{ affectedBorder }}; color:{{ affectedFg }}; transition:var(--tr-control);" style-hover="background:{{ affectedBgHover }}" style-active="transform:scale(0.98)">
                         <span style="flex:none; display:inline-flex;"><span data-gpl-icon="{{ affectedIcon }}" data-gpl-icon-size="16px" style="display:inline-flex;"><i data-lucide="{{ affectedIcon }}" style="width:16px;height:16px"></i></span></span>
                         <span style="font-size:14px; font-weight:600; white-space:nowrap;">{{ affectedLabel }}</span>
                       </div>
-                    </div>
-                  </sc-if>
-
-                  <sc-if value="{{ o.hasMap }}">
-                    <div style="padding-top:14px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end;">
-                      <span onClick="{{ o.onView }}" role="button" tabIndex="{{ zero }}" style="cursor: pointer; flex: 1 1 160px; min-height: 46px; padding: 0 18px; border-radius: 999px; background: var(--agency-accent); color: #ffffff; display: none; align-items: center; justify-content: center; gap: 8px; font-size: 14.5px; font-weight: 600" style-hover="background:var(--agency-accent-strong);" style-active="transform:scale(0.99)"><i data-lucide="file-text" style="width:17px;height:17px"></i> View outage</span>
-                      <span onClick="{{ openNationalMap }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; height:42px; padding:0 16px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:14px; font-weight:600; white-space:nowrap;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);" style-active="transform:scale(0.98)"><i data-lucide="map" style="width:16px;height:16px"></i> View outage map</span>
-                    </div>
-                  </sc-if>
+                    </sc-if>
+                    <sc-if value="{{ o.hasMap }}">
+                      <span onClick="{{ openNationalMap }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; height:42px; padding:0 16px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:14px; font-weight:600; white-space:nowrap;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);" style-active="transform:scale(0.98)"><i data-lucide="map" style="width:16px;height:16px"></i> View Affected Area</span>
+                    </sc-if>
+                  </div>
                 </div>
               </div>
             </sc-for>
@@ -144,58 +155,6 @@
             </sc-if>
           </section>
 
-          <section data-screen-label="Your outage reports" style="flex:2 1 min(320px, 100%); min-width:0; display:flex; flex-direction:column; gap:14px;">
-            <div style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden; display:flex; flex-direction:column;">
-              <div style="padding:clamp(16px,3vw,18px) clamp(18px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; flex-direction:column; gap:3px;">
-                <h3 style="font-size:17px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Your outage reports</h3>
-                <p style="font-size:13px; line-height:1.5; color:var(--fg-3);">Outages and faults you reported that GPL still has open.</p>
-              </div>
-              <div style="padding:clamp(18px,3vw,20px); display:flex; flex-direction:column; gap:16px;">
-
-            <sc-for list="{{ openRequests }}" as="r" hint-placeholder-count="2">
-              <div style="border:1px solid rgba(19,28,46,0.09); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:12px;">
-                <div style="display:flex; align-items:flex-start; gap:11px;">
-                  <span style="flex:none; width:34px; height:34px; border-radius:10px; background:{{ r.chipBg }}; color:{{ r.chipFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ r.icon }}" style="width:17px;height:17px"></i></span>
-                  <span style="flex:1; min-width:0; font-size:14.5px; font-weight:700; line-height:1.4; color:var(--fg-1);">{{ r.title }}</span>
-                </div>
-
-                <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:{{ r.chipBg }}; color:{{ r.chipFg }}; font-size:12px; font-weight:700;"><i data-lucide="{{ r.icon }}" style="width:13px;height:13px"></i> {{ r.status }}</span>
-
-                <div style="display:flex; flex-wrap:wrap; gap:14px;">
-                  <span style="display:flex; flex-direction:column; gap:2px;">
-                    <span style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-4);">Reference</span>
-                    <span style="font-size:13px; font-weight:600; color:var(--fg-2);">{{ r.ref }}</span>
-                  </span>
-                  <span style="display:flex; flex-direction:column; gap:2px;">
-                    <span style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-4);">Logged</span>
-                    <span style="font-size:13px; font-weight:600; color:var(--fg-2);">{{ r.logged }}</span>
-                  </span>
-                </div>
-
-                <div style="display:flex; flex-direction:column; padding-top:12px; border-top:1px solid rgba(19,28,46,0.08);">
-                  <sc-for list="{{ r.steps }}" as="st" hint-placeholder-count="4">
-                    <div style="display:flex; gap:11px; align-items:stretch;">
-                      <span style="flex:none; width:18px; display:flex; flex-direction:column; align-items:center;">
-                        <span style="width:18px; height:18px; border-radius:999px; background:{{ st.dotBg }}; color:{{ st.dotFg }}; display:inline-flex; align-items:center; justify-content:center; flex:none;"><i data-lucide="{{ st.icon }}" style="width:11px;height:11px"></i></span>
-                        <span style="flex:1; width:2px; background:{{ st.line }}; min-height:10px;"></span>
-                      </span>
-                      <span style="flex:1; min-width:0; padding-bottom:11px; font-size:12.5px; font-weight:{{ st.weight }}; line-height:1.4; color:{{ st.fg }};">{{ st.label }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-
-                <span onClick="{{ r.onOpen }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:13.5px; font-weight:600; color:var(--agency-accent);">See full progress <i data-lucide="arrow-right" style="width:15px;height:15px"></i></span>
-              </div>
-            </sc-for>
-
-            <sc-if value="{{ noOpenRequests }}">
-              <p style="font-size:13.5px; line-height:1.55; color:var(--fg-3);">You have no open outage reports with GPL.</p>
-            </sc-if>
-
-              <span onClick="{{ goTrack }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; align-self:flex-start; display:inline-flex; align-items:center; gap:7px; min-height:44px; font-size:14px; font-weight:600; color:var(--agency-accent);">View all requests <i data-lucide="arrow-right" style="width:16px;height:16px"></i></span>
-              </div>
-            </div>
-          </section>
         </div>
       </section>
     </sc-if>
@@ -253,23 +212,52 @@
     <sc-if value="{{ isReport }}" hint-placeholder-val="{{ true }}">
       <section data-screen-label="Report an issue" style="display:flex; flex-direction:column; gap:20px;">
 
-        <sc-if value="{{ showStepper }}">
-          <section data-screen-label="Progress" style="display:flex; align-items:center; gap:8px;">
-            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
-              <div onClick="{{ s.onPick }}" role="{{ s.role }}" style="flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; cursor:{{ s.cursor }};">
-                <span style="height:4px; border-radius:999px; background:{{ s.bar }};"></span>
-                <span style="font-size:12px; font-weight:600; color:{{ s.fg }};">{{ s.label }}</span>
-              </div>
-            </sc-for>
+<sc-if value="{{ showStepper }}"><sc-if value="{{ !isStep4 }}">
+          <section data-screen-label="Progress" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <span style="font-size:13px; font-weight:700; color:var(--agency-accent);">Step {{ stepPosNum }} of {{ stepTotal }} &middot; {{ stepLabelNow }}</span>
+              <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">{{ stepNextLabel }}</span>
+            </div>
+            <div style="height:6px; border-radius:999px; background:rgba(19,28,46,0.09); overflow:hidden;">
+              <div style="width:{{ stepPercent }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
+            </div>
           </section>
-        </sc-if>
+        </sc-if></sc-if>
 
         <sc-if value="{{ isStep1 }}">
           <section data-screen-label="Step 1 — category" style="display:flex; flex-direction:column; gap:14px;">
             <div>
-              <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">Choose a category</h2>
-              <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Pick the closest match. You do not need to know which GPL department handles it.</p>
+              <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">What would you like to report?</h2>
+              <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Tell us what is happening and we'll help you select the right option.</p>
             </div>
+            <sc-if value="{{ isOutageScope }}">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px;">
+              <div style="flex:1 1 320px; position:relative; min-width:0;">
+                <div style="position:relative; display:flex; align-items:center;">
+                  <span style="position:absolute; left:15px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:18px;height:18px"></i></span>
+                  <input value="{{ combinedQuery }}" onChange="{{ onCombinedInput }}" onFocus="{{ onCombinedFocus }}" placeholder="Describe the issue: e.g. fallen pole, sparking wire, no power" role="combobox" aria-expanded="{{ combinedOpen }}" style="width:100%; height:44px; padding:0 40px 0 42px; border-radius:14px; border:1px solid rgba(19,28,46,0.14); background:#ffffff; font-size:14.5px; color:var(--fg-1); outline:none; box-sizing:border-box;" style-focus="border-color:var(--agency-accent); box-shadow:0 0 0 3px var(--agency-accent-ring);"/>
+                  <span onClick="{{ clearCombined }}" role="button" tabIndex="{{ zero }}" aria-label="Clear search" title="Clear search" style="display:{{ combinedClearDisplay }}; position:absolute; right:8px; width:28px; height:28px; border-radius:999px; align-items:center; justify-content:center; color:var(--fg-3); cursor:pointer;" style-hover="background:rgba(19,28,46,0.06); color:var(--fg-1);"><i data-lucide="x" style="width:16px;height:16px"></i></span>
+                </div>
+                <sc-if value="{{ combinedOpen }}">
+                  <div onClick="{{ closeCombined }}" style="position:fixed; inset:0; z-index:19;"></div>
+                  <div style="position:absolute; z-index:20; top:50px; left:0; right:0; max-height:360px; overflow-y:auto; background:#ffffff; border:1px solid rgba(19,28,46,0.12); border-radius:14px; box-shadow:0 12px 32px rgba(19,28,46,0.14); display:flex; flex-direction:column;">
+                    <sc-for list="{{ combinedOptions }}" as="op" hint-placeholder-count="6">
+                      <div onClick="{{ op.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:12px 16px; border-bottom:1px solid rgba(19,28,46,0.06); background:{{ op.selected ? 'var(--agency-accent-soft)' : 'transparent' }};" style-hover="background:var(--surface-2);">
+                        <div style="font-size:14px; font-weight:600; color:var(--fg-1);">{{ op.label }}</div>
+                        <div style="font-size:12.5px; line-height:1.45; color:var(--fg-3); margin-top:2px;">{{ op.hint }}</div>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ combinedNoResults }}">
+                      <div style="padding:16px; font-size:13.5px; color:var(--fg-3);">No matches. Try different words, or pick "None of these" after searching.</div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+              <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" disabled="{{ !combinedCanProceed }}" on-click="{{ combinedProceed }}" hint-size="auto,44px" style="{{ buttonHeightStyle }}">Continue</x-import>
+            </div>
+            </sc-if>
+
+            <sc-if value="{{ !isOutageScope }}">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:12px;">
               <sc-for list="{{ families }}" as="f" hint-placeholder-count="4">
                 <div onClick="{{ f.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:16px; padding:18px; display:flex; gap:14px; align-items:flex-start; transition:var(--tr-surface);" style-hover="border-color:var(--agency-accent); box-shadow:0 8px 22px rgba(19,28,46,0.10); transform:translateY(-2px);">
@@ -282,6 +270,7 @@
                 </div>
               </sc-for>
             </div>
+            </sc-if>
           </section>
         </sc-if>
 
@@ -429,6 +418,43 @@
 
         <sc-if value="{{ isStep4 }}">
           <section data-screen-label="Step 4 — details" style="display:flex; flex-direction:column; gap:16px;">
+            <sc-if value="{{ inlineSearchOpen }}">
+                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px;">
+                  <div style="flex:1 1 320px; position:relative; min-width:0;">
+                    <div style="position:relative; display:flex; align-items:center;">
+                      <span style="position:absolute; left:15px; color:var(--fg-4); display:inline-flex; pointer-events:none;"><i data-lucide="search" style="width:18px;height:18px"></i></span>
+                      <input value="{{ combinedQuery }}" onChange="{{ onCombinedInput }}" onFocus="{{ onCombinedFocus }}" placeholder="Search what is happening — e.g. fallen pole, sparking wire, no current" role="combobox" aria-expanded="{{ combinedOpen }}" style="width:100%; height:44px; padding:0 40px 0 42px; border-radius:14px; border:1px solid rgba(19,28,46,0.14); background:#ffffff; font-size:14.5px; color:var(--fg-1); outline:none; box-sizing:border-box;" style-focus="border-color:var(--agency-accent); box-shadow:0 0 0 3px var(--agency-accent-ring);"/>
+                      <span onClick="{{ clearCombined }}" role="button" tabIndex="{{ zero }}" aria-label="Clear search" title="Clear search" style="display:{{ combinedClearDisplay }}; position:absolute; right:8px; width:28px; height:28px; border-radius:999px; align-items:center; justify-content:center; color:var(--fg-3); cursor:pointer;" style-hover="background:rgba(19,28,46,0.06); color:var(--fg-1);"><i data-lucide="x" style="width:16px;height:16px"></i></span>
+                    </div>
+                    <sc-if value="{{ combinedOpen }}">
+                      <div onClick="{{ closeCombined }}" style="position:fixed; inset:0; z-index:19;"></div>
+                      <div style="position:absolute; z-index:20; top:50px; left:0; right:0; max-height:360px; overflow-y:auto; background:#ffffff; border:1px solid rgba(19,28,46,0.12); border-radius:14px; box-shadow:0 12px 32px rgba(19,28,46,0.14); display:flex; flex-direction:column;">
+                        <sc-for list="{{ combinedOptions }}" as="op" hint-placeholder-count="6">
+                          <div onClick="{{ op.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; padding:12px 16px; border-bottom:1px solid rgba(19,28,46,0.06); background:{{ op.selected ? 'var(--agency-accent-soft)' : 'transparent' }};" style-hover="background:var(--surface-2);">
+                            <div style="font-size:14px; font-weight:600; color:var(--fg-1);">{{ op.label }}</div>
+                            <div style="font-size:12.5px; line-height:1.45; color:var(--fg-3); margin-top:2px;">{{ op.hint }}</div>
+                          </div>
+                        </sc-for>
+                        <sc-if value="{{ combinedNoResults }}">
+                          <div style="padding:16px; font-size:13.5px; color:var(--fg-3);">No matches. Try different words, or pick "None of these" after searching.</div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" disabled="{{ !combinedCanProceed }}" on-click="{{ inlineProceed }}" hint-size="auto,44px" style="{{ buttonHeightStyle }}">Continue</x-import>
+                </div>
+              </sc-if>
+            <sc-if value="{{ showStepper }}">
+              <section data-screen-label="Progress" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <span style="font-size:13px; font-weight:700; color:var(--agency-accent);">Step {{ stepPosNum }} of {{ stepTotal }} &middot; {{ stepLabelNow }}</span>
+                  <span style="font-size:12.5px; font-weight:600; color:var(--fg-4);">{{ stepNextLabel }}</span>
+                </div>
+                <div style="height:6px; border-radius:999px; background:rgba(19,28,46,0.09); overflow:hidden;">
+                  <div style="width:{{ stepPercent }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
+                </div>
+              </section>
+            </sc-if>
             <div>
               <nav aria-label="Your selections" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:12px;">
                 <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="2">
@@ -436,16 +462,16 @@
                     <sc-if value="{{ ch.sep }}">
                       <span style="font-size:13px; font-weight:500; color:var(--fg-4, #9aa2b1);">/</span>
                     </sc-if>
-                    <span onClick="{{ ch.onPick }}" role="button" title="Change this" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--fg-2); border-bottom:1px solid transparent; padding-bottom:1px;" style-hover="color:var(--agency-accent); border-bottom-color:var(--agency-accent);">{{ ch.label }} <i data-lucide="pencil" style="width:12px;height:12px"></i></span>
+                    <span onClick="{{ ch.onPick }}" role="{{ ch.onPick ? 'button' : undefined }}" title="{{ ch.onPick ? 'Change this' : '' }}" style="cursor:{{ ch.onPick ? 'pointer' : 'default' }}; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--fg-2); border-bottom:1px solid transparent; padding-bottom:1px;" style-hover="color:{{ ch.onPick ? 'var(--agency-accent)' : '' }}; border-bottom-color:{{ ch.onPick ? 'var(--agency-accent)' : 'transparent' }};">{{ ch.label }}<sc-if value="{{ ch.onPick }}"> <i data-lucide="pencil" style="width:12px;height:12px"></i></sc-if></span>
                   </span>
                 </sc-for>
               </nav>
               <sc-if value="{{ isStep4Review }}" hint-placeholder-val="{{ false }}">
-                <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">Check your report</h2>
+                <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">{{ step4ReviewTitle }}</h2>
                 <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Review what you have entered before it is sent to GPL.</p>
               </sc-if>
               <sc-if value="{{ isStep4Fill }}" hint-placeholder-val="{{ true }}">
-                <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">Where is it, and what can you see?</h2>
+                <h2 style="font-size:19px; font-weight:700; letter-spacing:-0.015em; color:var(--fg-1);">{{ step4FillTitle }}</h2>
                 <p style="font-size:14px; line-height:1.55; color:var(--fg-3); margin-top:4px;">Everything here is optional except the location. The more the crew knows, the fewer return visits.</p>
               </sc-if>
             </div>
@@ -462,24 +488,6 @@
             </sc-if>
 
             <div style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:18px;">
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                <span style="font-size:13px; font-weight:700; color:var(--fg-2);">Whose premises is this about?</span>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; align-items:stretch;">
-                  <sc-for list="{{ locationOptions }}" as="lo" hint-placeholder-count="2">
-                    <div onClick="{{ lo.onPick }}" role="button" style="cursor:pointer; height:100%; border:1.5px solid {{ lo.border }}; border-radius:12px; padding:13px 15px; display:flex; align-items:center; gap:12px;" style-hover="border-color:var(--agency-accent);">
-                      <span style="flex:none; width:18px; height:18px; border-radius:999px; border:2px solid {{ lo.dotBorder }}; display:inline-flex; align-items:center; justify-content:center;"><span style="width:8px; height:8px; border-radius:999px; background:{{ lo.dotInner }};"></span></span>
-                      <span style="flex:1; min-width:0; font-size:14px; font-weight:500; color:var(--fg-1);">{{ lo.label }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-                <sc-if value="{{ otherLocation }}">
-                  <input value="{{ addressDraft }}" onChange="{{ onAddress }}" placeholder="Street and nearest lot or landmark" aria-label="Address of the issue" style="height:44px; padding:0 14px; font-size:14px; font-family:var(--font-sans); color:var(--fg-1); background:var(--surface-2); border:1.5px solid {{ addressBorder }}; border-radius:12px; outline:none;">
-                </sc-if>
-                <sc-if value="{{ addressError }}">
-                  <span style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--status-error);"><i data-lucide="circle-alert" style="width:14px;height:14px"></i> Add the street and nearest lot or landmark so the crew can find it.</span>
-                </sc-if>
-              </div>
-
               <sc-if value="{{ thirdParty }}">
                 <div style="border:1px solid rgba(19,28,46,0.10); border-radius:14px; padding:16px; background:var(--surface-2); display:flex; flex-direction:column; gap:14px;">
                   <div style="display:flex; gap:11px; align-items:flex-start;">
@@ -536,11 +544,6 @@
                 </div>
               </div>
 
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                <span style="font-size:13px; font-weight:700; color:var(--fg-2);">Number to reach you</span>
-                <input value="{{ phoneDraft }}" onChange="{{ onPhone }}" placeholder="+592 000 0000" aria-label="Contact number" style="height:44px; padding:0 14px; font-size:14px; font-family:var(--font-sans); color:var(--fg-1); background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; outline:none;">
-                <span style="font-size:12.5px; color:var(--fg-4);">GPL calls or sends a WhatsApp message on this number if the crew needs to reach you.</span>
-              </div>
             </div>
             </sc-if>
 
@@ -686,9 +689,9 @@ const NBSP = '\u00A0';
 // incident routing matrix — nothing here is invented.
 const FAMILIES = [
   { id: 'outage', icon: 'zap-off', short: 'Power out or unsteady', title: 'Planned Outage', hint: 'A scheduled interruption GPL has announced in advance for maintenance, repairs or network upgrades in your area', chipBg: 'rgba(196,125,18,0.14)', chipFg: 'var(--status-warning)' },
-  { id: 'danger', icon: 'triangle-alert', short: 'Damaged or dangerous', title: 'Unplanned Outage', hint: 'An unexpected loss of power caused by damage or a hazard — fallen or leaning poles, low or sparking wires, fire, a transformer problem', chipBg: 'rgba(196,61,61,0.13)', chipFg: 'var(--status-error)' },
+  { id: 'danger', icon: 'triangle-alert', short: 'Damaged or dangerous', title: 'Unexpected Outage', hint: 'An unexpected loss of power caused by damage or a hazard — fallen or leaning poles, low or sparking wires, fire, a transformer problem', chipBg: 'rgba(196,61,61,0.13)', chipFg: 'var(--status-error)' },
   { id: 'meter', icon: 'gauge', short: 'Meter or prepaid unit', title: 'My meter or prepaid unit', hint: 'Broken, burnt or smoking meter, keypad or credit problem', chipBg: 'rgba(64,66,147,0.12)', chipFg: 'var(--agency-accent)' },
-  { id: 'planned', icon: 'calendar-clock', short: 'Non-outage', title: 'Non-Outage', hint: 'Anything else that is not a power interruption — enquiries, feedback or other matters', chipBg: 'rgba(19,28,46,0.07)', chipFg: 'var(--fg-2)' }
+  { id: 'planned', icon: 'calendar-clock', short: 'Non-outage', title: 'Any Other Fault', hint: 'Anything else that is not a power interruption — enquiries, feedback or other matters', chipBg: 'rgba(19,28,46,0.07)', chipFg: 'var(--fg-2)' }
 ];
 
 const ISSUES = {
@@ -849,16 +852,18 @@ const PRIORITY = {
 
 const OUTAGES = [
   {
-    id: 'out-4903', live: true, tone: 'error', eyebrow: 'Outage reported in your area',
+    id: 'out-4903', live: true, tone: 'error', eyebrow: 'Outage in your area',
     title: 'Sheriff Street and Lamaha Street', status: 'Crew on site', statusIcon: 'wrench', sortDate: '2026-08-16',
     icon: 'zap-off', accent: 'var(--status-error)', chipBg: 'var(--status-error-bg)', chipFg: 'var(--status-error)',
     detail: 'Supply is off on Feeder GT-04, Georgetown zone. A transmission and distribution crew is on site.',
+    ref: 'OUT-4903', team: 'Transmission and distribution',
+    stages: ['Reported', 'Confirmed', 'Crew on site', 'Restored'], stageIdx: 2,
     facts: [
-      { label: 'Reference', value: 'OUT-4903' },
       { label: 'Reported', value: '15:42 today' },
-      { label: 'Expected back', value: '18:00 to 20:00 today' }
+      { label: 'Expected restoration', value: '18:00 to 20:00 today' },
+      { label: 'Handled by', value: 'Transmission & Distribution' }
     ],
-    addReport: true, major: true, nextUpdate: 'by 17:00 today',
+    addReport: true, major: true, nextUpdate: 'by 5:00 PM today',
     priority: 'P4' + NBSP + '— area outage',
     slaTarget: 'First response 1 hour · restore within 24 hours'
   },
@@ -868,10 +873,12 @@ const OUTAGES = [
     detail: 'Power will be interrupted while a feeder on the Diamond line is replaced. Affects Diamond Housing Scheme and surrounding streets.',
     priority: 'Planned work — not a fault',
     slaTarget: 'Notified 7 days in advance',
+    ref: 'PLN-0814', team: 'Network maintenance',
+    stages: ['Notified', 'Scheduled', 'In progress', 'Complete'], stageIdx: 1,
     facts: [
-      { label: 'Date', value: '14 August 2026' },
-      { label: 'Time', value: '09:00 to 14:00' },
-      { label: 'Cause', value: 'Feeder replacement' }
+      { label: 'Announced', value: '07 August 2026' },
+      { label: 'Expected completion', value: '14:00, 14 August 2026' },
+      { label: 'Reason', value: 'Network maintenance' }
     ]
   },
   {
@@ -981,6 +988,7 @@ const HISTORY_FILTERS = [
 class Component extends DCLogic {
   state = {
     mode: 'status',
+    inlineSearchOpen: true,
     statusMenuOpen: false,
     step: 1,
     reviewing: false,
@@ -1019,6 +1027,17 @@ class Component extends DCLogic {
     // page not having mounted when the user clicked.
     this.applyIntent(this.props.intent);
     if (this.props.forceMode) this.setState({ mode: this.props.forceMode });
+    if (this.props.forceMode === 'report') window.dispatchEvent(new CustomEvent('gpl-report-form-open', { detail: { open: this.state.step === 4 } }));
+    this.onBackRequest = () => {
+      const s = this.state;
+      if (s.reviewing) { this.setState({ reviewing: false }); return; }
+      if (s.viaDirectIntent && (s.step === 35 || s.step === 4)) { window.dispatchEvent(new CustomEvent('gpl-report-exit')); return; }
+      if (s.step === 35 || s.step === 4) { this.setState({ step: 2 }); return; }
+      if (s.step > 1) { this.setState({ step: Math.max(1, s.step - 1) }); return; }
+      window.dispatchEvent(new CustomEvent('gpl-report-exit'));
+    };
+    window.addEventListener('gpl-report-back-request', this.onBackRequest);
+    this.broadcastBackLabel();
     let tries = 0;
     const hydrate = () => {
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
@@ -1046,10 +1065,23 @@ class Component extends DCLogic {
     if (stale) window.lucide.createIcons();
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate(prevProps, prevState) {
+    // MutationObservers can't see across shadow-DOM host boundaries this
+    // component is nested behind when embedded, so re-run icon conversion
+    // on every update instead of relying on the observer alone.
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    // This runtime does not reliably pass prevState, so track the dispatched
+    // value ourselves — otherwise this fires (and its listener re-renders us)
+    // on every update, causing an infinite loop.
+    const formOpenNow = this.props.forceMode === 'report' && this.state.step === 4;
+    if (this.lastFormOpen !== formOpenNow) {
+      this.lastFormOpen = formOpenNow;
+      window.dispatchEvent(new CustomEvent('gpl-report-form-open', { detail: { open: formOpenNow } }));
+    }
     if (window.lucide) window.lucide.createIcons();
     this.refreshIcons();
     this.syncFooter();
+    this.broadcastBackLabel();
     const now = this.props.intent, before = prevProps && prevProps.intent;
     if (now && (!before || before.seq !== now.seq)) this.applyIntent(now);
     const fm = this.props.forceMode;
@@ -1058,7 +1090,19 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this.onResize) window.removeEventListener('resize', this.onResize);
     if (this.onIntent) window.removeEventListener('gpl-report-intent', this.onIntent);
+    if (this.onBackRequest) window.removeEventListener('gpl-report-back-request', this.onBackRequest);
     this.setFooterHeight('0px');
+  }
+
+  broadcastBackLabel() {
+    const s = this.state;
+    const fam = FAMILIES.find(x => x.id === s.family) || null;
+    let label;
+    if (s.reviewing) label = 'Back to details';
+    else if (s.step === 35 || s.step === 4) label = 'Back to issue type';
+    else if (s.step === 2) label = 'Back to category';
+    else label = 'Back to Outages & faults';
+    if (label !== this.lastBackLabel) { this.lastBackLabel = label; window.dispatchEvent(new CustomEvent('gpl-report-back-label', { detail: { label } })); }
   }
 
   applyIntent(intent) {
@@ -1072,8 +1116,9 @@ class Component extends DCLogic {
       return;
     }
     if (intent.family && intent.issue) {
-      const skipScope = intent.family === 'meter';
-      this.setState({ mode: 'report', family: intent.family, issue: intent.issue, scope: skipScope ? 'single' : null, step: skipScope ? 4 : 3 });
+      const famData = ISSUES[intent.family];
+      const issueMeta = (famData ? famData.list.concat(OTHER_ISSUE) : []).find(i => i.id === intent.issue);
+      this.setState({ mode: 'report', family: intent.family, issue: intent.issue, scope: 'single', step: 4, viaDirectIntent: true, combinedFamily: intent.family, combinedIssue: intent.issue, combinedPick: intent.family + ':' + intent.issue, combinedQuery: issueMeta ? issueMeta.label : '' });
     } else if (intent.family) {
       this.setState({ mode: 'report', family: intent.family, issue: null, scope: null, step: 2 });
     } else this.setState({ mode: 'status' });
@@ -1217,6 +1262,15 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    const combinedQ = (s.combinedQuery || '').trim().toLowerCase();
+    const combinedAll = ISSUES.danger.list.map(i => Object.assign({}, i, { family: 'danger' }))
+      .concat(ISSUES.planned.list.map(i => Object.assign({}, i, { family: 'planned' })));
+    const combinedMatches = combinedQ ? combinedAll.filter(i => (i.label + ' ' + i.hint).toLowerCase().indexOf(combinedQ) >= 0) : combinedAll;
+    const combinedFilteredOptions = combinedMatches.map(i => ({
+      uid: i.family + ':' + i.id, label: i.label, hint: i.hint,
+      selected: s.combinedPick === (i.family + ':' + i.id),
+      onPick: () => this.setState({ combinedPick: i.family + ':' + i.id, combinedFamily: i.family, combinedIssue: i.id, combinedQuery: i.label, combinedOpen: false })
+    }));
     const fam = ISSUES[s.family] || null;
     const famList = fam ? (s.family === 'planned' ? fam.list : fam.list.concat(OTHER_ISSUE)) : [];
     const famMeta = FAMILIES.find(x => x.id === s.family) || null;
@@ -1325,17 +1379,28 @@ class Component extends DCLogic {
       },
       statusAddress: this.props.connAddress || 'Lot 22 Sheriff Street, Georgetown',
       activeOutages: ACTIVE.map(o => Object.assign({}, o, {
-        eyebrow: o.eyebrow || 'Planned outage',
-        cardBorder: o.tone === 'error' ? 'rgba(190,42,52,0.38)' : 'rgba(196,125,18,0.38)',
+        eyebrow: o.eyebrow || 'Planned Outage',
+        cardBorder: 'rgb(209,213,219)',
         cardRing: 'none',
         hasConfirm: !!o.addReport,
-        facts: (o.facts || []).concat([
-          { label: 'Priority', value: o.priority || 'P4 — area outage' },
-          { label: 'GPL target', value: o.slaTarget || 'Restored within 24 hours of logging' }
-        ]),
         isMajor: !!o.major,
         nextUpdate: o.nextUpdate || '',
-        onView: () => this.setState({ mode: 'report', family: 'planned', issue: null, step: 2 })
+        onView: () => this.setState({ mode: 'report', family: 'planned', issue: null, step: 2 }),
+        hasStages: !!(o.stages && o.stages.length),
+        steps: (o.stages || []).map((label, i, arr) => {
+          const idx = o.stageIdx || 0;
+          const state = i < idx ? 'done' : (i === idx ? 'active' : 'wait');
+          const dotBg = state === 'done' ? 'var(--status-success-bg)' : (state === 'active' ? 'var(--agency-accent-soft)' : 'var(--surface-4)');
+          const dotFg = state === 'done' ? 'var(--status-success)' : (state === 'active' ? 'var(--agency-accent)' : 'var(--fg-4)');
+          const lineColor = state === 'done' || (state === 'active' && i > 0) ? 'var(--status-success)' : 'rgba(19,28,46,0.12)';
+          return {
+            label, icon: state === 'done' ? 'check' : (state === 'active' ? 'loader-circle' : 'circle'), dotBg, dotFg,
+            lineBefore: i === 0 ? 'transparent' : (i <= idx ? 'var(--status-success)' : 'rgba(19,28,46,0.12)'),
+            line: i === arr.length - 1 ? 'transparent' : lineColor,
+            weight: state === 'active' ? '700' : '500',
+            fg: state === 'wait' ? 'var(--fg-4)' : 'var(--fg-2)'
+          };
+        })
       })),
       noActive: ACTIVE.length === 0,
 
@@ -1357,6 +1422,7 @@ class Component extends DCLogic {
         onOpen: () => window.dispatchEvent(new CustomEvent('gpl-open-my-requests', { detail: { ref: r.ref || r.id } }))
       })),
       noOpenRequests: openReqs.length === 0,
+      statusTotalCount: ACTIVE.length + openReqs.length,
 
       isHistory: s.mode === 'history',
       historyFilters: HISTORY_FILTERS.map(hf => ({
@@ -1379,7 +1445,7 @@ class Component extends DCLogic {
       affectedConfirmed: !!s.affectedConfirmed,
       affectedLabel: s.affectedConfirmed
         ? 'You confirmed · ' + (KNOWN_OUTAGE.reports + 1) + ' others confirmed'
-        : "I'm affected too (" + KNOWN_OUTAGE.reports + ' others confirmed)',
+        : "I'm affected too",
       affectedIcon: s.affectedConfirmed ? 'check' : 'hand',
       affectedBg: s.affectedConfirmed ? 'var(--status-success-bg)' : 'var(--status-error-bg)',
       affectedBgHover: s.affectedConfirmed ? 'var(--status-success-bg)' : 'rgba(190,42,52,0.16)',
@@ -1399,6 +1465,11 @@ class Component extends DCLogic {
       ],
 
       showStepper: !this.props.hideStepper && (s.step <= 5 || s.step === 35),
+      stepPosNum: s.viaDirectIntent ? Math.max(1, stepPos - 1) : stepPos,
+      stepTotal: stepLabels.length,
+      stepLabelNow: stepLabels[stepPos - 1],
+      stepNextLabel: stepPos < stepLabels.length ? 'Next: ' + stepLabels[stepPos] : 'Last: ' + stepLabels[stepLabels.length - 1],
+      stepPercent: Math.round(((s.viaDirectIntent ? Math.max(1, stepPos - 1) : stepPos) / stepLabels.length) * 100) + '%',
       steps: stepLabels.map((l, i) => {
         const n = i + 1;
         const reachable = n < stepPos;
@@ -1421,8 +1492,13 @@ class Component extends DCLogic {
       isStep4: s.step === 4,
       isStep4Fill: s.step === 4 && !s.reviewing,
       isStep4Review: s.step === 4 && !!s.reviewing,
+      backToMain: () => this.setState({ step: 1, viaCombined: false, reviewing: false }),
       isDone: s.step === 5,
-      back: () => this.state.reviewing ? this.setState({ reviewing: false }) : this.setState({ step: (s.step === 35 || s.step === 4) ? 2 : Math.max(1, s.step - 1) }),
+      back: () => {
+        if (this.state.reviewing) { this.setState({ reviewing: false }); return; }
+        if (s.viaDirectIntent && (s.step === 35 || s.step === 4)) { window.dispatchEvent(new CustomEvent('gpl-report-exit')); return; }
+        this.setState({ step: s.viaCombined ? 1 : ((s.step === 35 || s.step === 4) ? 2 : Math.max(1, s.step - 1)) });
+      },
 
       isMatchStep: s.step === 35,
       knownRef: known.ref,
@@ -1447,18 +1523,26 @@ class Component extends DCLogic {
       families: FAMILIES
         // Meter/prepaid issues are an account matter (My services); the network
         // categories (outage, hazard, planned work) live under Outages & faults.
-        .filter(f => this.props.reportScope === 'meter' ? f.id === 'meter' : (this.props.reportScope === 'outage' ? f.id !== 'meter' : true))
+        .filter(f => this.props.reportScope === 'meter' ? f.id === 'meter' : (this.props.reportScope === 'outage' ? (f.id !== 'meter' && f.id !== 'outage') : true))
         .map(f => Object.assign({}, f, { onPick: () => this.props.onFamilyPick ? this.props.onFamilyPick(f.id) : this.setState({ family: f.id, issue: null, step: 2 }) })),
 
       step2Title: fam ? fam.title : '',
       step2Hint: fam ? fam.hint : '',
       showSelfHelp: !!(fam && fam.selfHelp),
-      chips: [
-        famMeta ? { label: famMeta.short, onPick: () => this.setState({ step: 1 }) } : null,
-        issueMeta ? { label: issueMeta.label, onPick: () => this.setState({ step: 2 }) } : null
-      ].filter(Boolean).map((c, i) => ({ ...c, sep: i > 0 })),
+      chips: (() => {
+        const all = [
+          famMeta ? { label: famMeta.short, onPick: () => this.setState({ step: 1 }) } : { label: 'Category', onPick: null },
+          { label: issueMeta ? issueMeta.label : 'Issue type', onPick: issueMeta ? () => this.setState({ step: 2 }) : null },
+          { label: 'Details', onPick: (s.step === 4 && s.reviewing) ? () => this.setState({ reviewing: false }) : null },
+          { label: 'Review', onPick: null }
+        ];
+        const currentIdx = (s.step === 4 && s.reviewing) ? 3 : (s.step >= 4 ? 2 : (s.step === 2 ? 1 : 0));
+        return all.slice(0, currentIdx + 1).map((c, i) => ({ ...c, sep: i > 0 }));
+      })(),
       isUrgentIssue: !!(issueMeta && issueMeta.urgent),
       detailLabel: s.issue === 'other' ? 'Describe what is happening' : 'What can you see or hear?',
+      step4FillTitle: issueMeta ? 'Tell us more about: ' + issueMeta.label : (famMeta ? 'Tell us more about your ' + famMeta.short.toLowerCase() + ' report' : 'Where is it, and what can you see?'),
+      step4ReviewTitle: issueMeta ? 'Check your report: ' + issueMeta.label : (famMeta ? 'Check your ' + famMeta.short.toLowerCase() + ' report' : 'Check your report'),
       addressError: s.addressError,
       detailError: s.detailError,
       addressBorder: s.addressError ? 'var(--status-error)' : 'var(--surface-border)',
@@ -1467,6 +1551,24 @@ class Component extends DCLogic {
       openChat: () => window.dispatchEvent(new CustomEvent('gpl-open-assistant')),
       isPlanned: false,
       startOutageReport: () => this.setState({ family: 'outage', issue: null, step: 2 }),
+      isOutageScope: this.props.reportScope === 'outage',
+      catalogueBack: () => window.history.back(),
+      combinedOpen: !!s.combinedOpen,
+      combinedQuery: s.combinedQuery || '',
+      onCombinedFocus: () => this.setState({ combinedOpen: true }),
+      closeCombined: () => this.setState({ combinedOpen: false }),
+      buttonHeightStyle: { height: '44px' },
+      onCombinedInput: (e) => this.setState({ combinedQuery: e.target.value, combinedOpen: true, combinedPick: null }),
+      combinedClearDisplay: (s.combinedQuery || '').length ? 'inline-flex' : 'none',
+      clearCombined: () => this.setState({ combinedQuery: '', combinedOpen: false, combinedPick: null, combinedFamily: null, combinedIssue: null }),
+      combinedOptions: combinedFilteredOptions,
+      combinedNoResults: combinedFilteredOptions.length === 0,
+      combinedProceed: () => { if (s.combinedFamily && s.combinedIssue) { if (this.props.onFamilyPick) { this.props.onFamilyPick(s.combinedFamily, s.combinedIssue); return; } this.setState({ family: s.combinedFamily, issue: s.combinedIssue, scope: 'single', step: 4, combinedOpen: false, viaCombined: true }); } },
+      viaCombined: !!s.viaCombined,
+      backToCombined: () => this.setState({ step: 1, viaCombined: false, inlineSearchOpen: true, combinedOpen: false }),
+      inlineSearchOpen: s.inlineSearchOpen !== false,
+      inlineProceed: () => { if (s.combinedFamily && s.combinedIssue) this.setState({ family: s.combinedFamily, issue: s.combinedIssue, combinedOpen: false }); },
+      combinedCanProceed: !!(s.combinedFamily && s.combinedIssue),
       issueList: famList.map(i => {
         const notice = false;
         return Object.assign({}, i, {

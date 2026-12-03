@@ -68,7 +68,7 @@
         </span>
         <div style="display:{{ brandTextDisplay }}; flex-direction:column; gap:1px; min-width:0;">
           <span style="font-weight:800; font-size:14px; line-height:16.1px; letter-spacing:-0.14px; color:rgb(19,28,46); white-space:nowrap;">Guyana Power &amp; Light</span>
-          <span style="display:{{ taglineDisplay }}; font-weight:600; font-size:11px; line-height:12.65px; color:rgb(78,93,117); white-space:nowrap;">One front door to every service</span>
+          <span style="display:{{ taglineDisplay }}; font-weight:600; font-size:11px; line-height:12.65px; color:rgb(78,93,117); white-space:nowrap;">Your GPL services, all in one place.</span>
         </div>
       </div>
       <div onClick="{{ onMenu }}" tabIndex="{{ zero }}" role="button" aria-label="{{ toggleLabel }}" title="{{ toggleLabel }}" style="width: 38px; height: 38px; border-radius: 4px; box-shadow: 0px 0px 0px 1px #B9C4D600; display: {{ desktopMenuDisplay }}; justify-content: center; align-items: center; flex-shrink: 0; cursor: pointer; outline: none; color: rgb(19,28,46); transition: background 180ms cubic-bezier(0.2,0.8,0.3,1); background-color: #FFFFFF00" style-hover="background:rgb(228,234,242);" style-focus="background:rgb(228,234,242);" style-active="background:rgb(210,219,232);">
@@ -178,37 +178,7 @@
               </div>
             </div>
 
-            <div style="padding:8px 8px 6px; border-bottom:1px solid rgba(19,28,46,0.08); display:flex; flex-direction:column; gap:2px;">
-              <div style="padding:2px 6px 6px; font-size:10.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-4);">Switch connection</div>
-              <sc-for list="{{ connSwitch }}" as="cn" hint-placeholder-count="2">
-                <div onClick="{{ cn.onPick }}" role="button" tabIndex="{{ zero }}" title="{{ cn.rowTitle }}" style="cursor:{{ cn.rowCursor }}; opacity:{{ cn.rowOpacity }}; display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:12px; background:{{ cn.rowBg }};" style-hover="background:var(--surface-2);">
-                  <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
-                    <span style="display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:{{ cn.rowFg }};">
-                      {{ cn.cust }}
-                      <sc-if value="{{ cn.isPrimary }}">
-                        <span style="font-size:9.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:2px 6px; border-radius:999px; background:var(--surface-4); color:var(--fg-2);">Primary</span>
-                      </sc-if>
-                    </span>
-                    <span style="font-size:11.5px; color:var(--fg-4);">{{ cn.zoneLine }}</span>
-                  </span>
-                  <span style="display:{{ cn.tickDisplay }}; width:18px; height:18px; align-items:center; justify-content:center; color:var(--agency-accent);"><i data-lucide="check" style="width:16px;height:16px"></i></span>
-                  <span style="display:{{ cn.lockDisplay }}; width:18px; height:18px; align-items:center; justify-content:center; color:var(--fg-4);"><i data-lucide="lock" style="width:14px;height:14px"></i></span>
-                </div>
-              </sc-for>
-              <sc-if value="{{ switchLocked }}">
-                <div style="display:flex; align-items:flex-start; gap:8px; margin:2px 4px 4px; padding:9px 10px; border-radius:12px; background:var(--surface-2); font-size:11.5px; line-height:1.5; color:var(--fg-3);"><i data-lucide="lock" style="width:14px;height:14px;flex:none;margin-top:1px"></i> {{ switchLockedHint }} — so your payment stays on the account you started it on.</div>
-              </sc-if>
-            </div>
-
             <div style="padding:6px; display:flex; flex-direction:column; gap:2px;">
-              <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
-                <div onClick="{{ openAdd }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; font-weight:600; font-size:14px; color:var(--agency-accent);" style-hover="background:var(--agency-accent-soft);"><i data-lucide="plus" style="width:17px;height:17px"></i> Add connection</div>
-              </sc-if>
-              <sc-if value="{{ atLimit }}">
-                <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:12px; background:var(--surface-2); font-size:12.5px; line-height:1.5; color:var(--fg-4);"><i data-lucide="info" style="width:16px;height:16px;flex:none;margin-top:1px"></i> {{ limitText }}</div>
-              </sc-if>
-              <div onClick="{{ goConnections }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; font-weight:500; font-size:14px; color:var(--fg-2);" style-hover="background:var(--surface-2);"><i data-lucide="list" style="width:17px;height:17px"></i> Manage connections</div>
-              <div style="height:1px; background:rgba(19,28,46,0.08); margin:4px 6px;"></div>
               <div onClick="{{ goPrefs }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; font-weight:500; font-size:14px; color:var(--fg-2);" style-hover="background:var(--surface-2);"><i data-lucide="user-round" style="width:17px;height:17px"></i> Account and notifications</div>
               <div style="height:1px; background:rgba(19,28,46,0.08); margin:4px 6px;"></div>
               <a href="GPL Login Final.dc.html" style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; font-weight:600; font-size:14px; color:var(--status-error);" style-hover="background:var(--status-error-bg);"><i data-lucide="log-out" style="width:17px;height:17px"></i> Sign out</a>
@@ -311,7 +281,7 @@
       <div style="width:100%; min-width:0; background:#ffffff; border-bottom:1px solid rgba(19,28,46,0.10); padding:20px 16px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
         <div style="min-width:0; display:flex; flex-direction:column; gap:4px;">
           <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--fg-1); min-width: 0; display:flex; align-items:center; gap:8px;">{{ pageTitle }}<sc-if value="{{ pageTooltip }}"><span class="gpl-info-ico" tabIndex="{{ zero }}" style="position:relative; display:inline-flex; color:var(--fg-4); cursor:help;"><i data-lucide="info" style="width:17px;height:17px"></i><span class="gpl-info-tip" role="tooltip" style="display:flex; position:absolute; left:0; top:calc(100% + 10px); z-index:80; width:260px; max-width:260px; align-items:center; gap:8px; padding:10px 13px; border-radius:8px; background:#131C2E; box-shadow:0 8px 20px rgba(8,24,30,0.32); white-space:normal;"><span style="position:absolute; left:14px; top:-4px; width:10px; height:10px; background:#131C2E; transform:rotate(45deg); border-radius:2px;"></span><span style="position:relative; font-size:13px; font-weight:500; line-height:1.45; color:#ffffff; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ pageTooltip }}</span></span></span></sc-if></h1>
-          <p style="font-size:14px; line-height:1.5; color:var(--fg-3);">{{ connLine }}</p>
+          <sc-if value="{{ false }}"><p style="font-size:14px; line-height:1.5; color:var(--fg-3);">{{ connLine }}</p></sc-if>
         </div>
         <div style="display:{{ bodySearchDisplay }}; position:relative; width:100%; min-width:0; flex-direction:column;">
           <div style="width:100%; min-width:0; border-radius:12px; background:rgb(244,248,249); box-shadow:inset 0 0 0 1px rgb(185,196,214); display:flex; flex-direction:row; gap:10px; padding:12px 15px; align-items:center; box-sizing:border-box;">
@@ -393,7 +363,7 @@
                   <span style="flex:none; color:var(--fg-3); margin-top:1px;"><i data-lucide="file-badge" style="width:17px;height:17px"></i></span>
                   <p style="flex:1; min-width:0; font-size:13.5px; line-height:1.55; color:var(--fg-2);">A name or address change needs proof of ownership or tenancy. Bring it to a GPL office or attach it to your request.</p>
                 </div>
-                <span onClick="{{ goRequests }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);">Request a change <i data-lucide="arrow-right" style="width:16px;height:16px"></i></span>
+                <span onClick="{{ openTenancyChange }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:14px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);">Request a change <i data-lucide="arrow-right" style="width:16px;height:16px"></i></span>
               </div>
             </section>
 
@@ -682,32 +652,63 @@
             </section>
           </div><div style="flex:1 1 320px; min-width:0; max-width:100%; display:flex; flex-direction:column; gap:20px;">
 
+            <section data-screen-label="Quick actions" style="background:#ffffff; border:1px solid var(--agency-accent-ring); border-radius:clamp(18px,3vw,24px); box-shadow:{{ shadowMd }}; overflow:hidden;">
+              <div style="padding:16px clamp(16px,3vw,20px); background:var(--agency-accent-soft); border-bottom:1px solid var(--agency-accent-ring); display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div style="min-width:0; display:flex; align-items:center; gap:10px;">
+                  <span style="flex:none; width:32px; height:32px; border-radius:10px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="zap" style="width:16px;height:16px"></i></span>
+                  <h2 style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg-1)">Quick actions</h2>
+                  <p style="font-size: 13px; line-height: 1.45; color: var(--fg-3); margin-top: 2px; display: none">{{ pinHint }}</p>
+                </div>
+                <sc-if value="{{ hasPins }}">
+                  <span onClick="{{ clearPins }}" role="button" tabIndex="{{ zero }}" style="flex:none; cursor:pointer; font-size:13px; font-weight:600; color:var(--agency-accent);">Clear pins</span>
+                </sc-if>
+              </div>
+              <div style="padding:12px;">
+                <sc-for list="{{ actions }}" as="act" hint-placeholder-count="3">
+                  <div onClick="{{ act.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; background:{{ act.rowBg }}; margin-bottom:{{ act.rowGap }}; transition:background 180ms cubic-bezier(0.2,0.8,0.3,1);" style-hover="filter:brightness(0.97); background:var(--surface-2);">
+                    <span data-gpl-icon="{{ act.icon }}" style="flex:none; width:40px; height:40px; border-radius:12px; background:{{ act.chipBg }}; display:inline-flex; align-items:center; justify-content:center; color:{{ act.chipFg }};"><i data-lucide="{{ act.icon }}" style="width:19px;height:19px"></i></span>
+                    <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                      <span style="font-size:15px; font-weight:600; color:var(--fg-1);">{{ act.title }}</span>
+                      <span style="font-size:13px; line-height:1.45; color:var(--fg-3);">{{ act.hint }}</span>
+                    </span>
+                    <span onClick="{{ act.onToggle }}" role="button" tabIndex="{{ zero }}" title="{{ act.pinTitle }}" style="flex:none; width:32px; height:32px; border-radius:10px; cursor:{{ act.pinCursor }}; display:inline-flex; align-items:center; justify-content:center; background:{{ act.pinBg }}; color:{{ act.pinColor }};" style-hover="background:var(--agency-accent-soft);"><i data-lucide="pin" style="width:16px;height:16px"></i></span>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+
             <section data-screen-label="Monthly consumption" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:{{ shadowSm }}; overflow:hidden;">
-              <div style="padding:14px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08);">
+              <div style="padding:12px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08);">
                 <h2 style="font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--fg-2);">Monthly consumption</h2>
               </div>
-              <div style="padding:clamp(16px,3vw,20px);">
+              <div style="padding:clamp(14px,2.4vw,16px);">
                 <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
-                  <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--fg-1)">{{ usageKwh }}</span>
+                  <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--fg-1)">{{ usageKwh }}</span>
                   <span style="font-size:13px; font-weight:600; color:var(--fg-3);">this month</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
                   <span style="display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; background:{{ trendBg }}; color:{{ trendFg }}; font-size:12.5px; font-weight:600;"><i data-lucide="{{ trendIcon }}" style="width:13px;height:13px"></i> {{ trendLabel }}</span>
                   <span style="font-size:13px; color:var(--fg-3);">348 kWh average/month</span>
                 </div>
-                <div style="display:flex; align-items:stretch; gap:6px; height:112px; margin-top:18px;">
+                <div style="display:flex; align-items:stretch; gap:6px; height:80px; margin-top:14px;">
                   <sc-for list="{{ usageBars }}" as="bar" hint-placeholder-count="6">
-                    <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px;">
+                    <div style="flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center;">
                       <div style="width:100%; border-radius:5px 5px 0 0; background:{{ bar.color }}; height:{{ bar.height }}; flex:none;"></div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex; align-items:stretch; gap:6px; margin-top:6px;">
+                  <sc-for list="{{ usageBars }}" as="bar" hint-placeholder-count="6">
+                    <div style="flex:1 1 0; min-width:0; text-align:center;">
                       <span style="font-size:11px; font-weight:600; color:{{ bar.valueColor }};">{{ bar.label }}</span>
                     </div>
                   </sc-for>
                 </div>
-                <p style="font-size:12.5px; color:var(--fg-4); margin-top:12px;">Relative usage over the last six billing months.</p>
+                <p style="font-size:12.5px; color:var(--fg-4); margin-top:10px;">Relative usage over the last six billing months.</p>
               </div>
             </section>
 
-            <sc-if value="{{ hasRecent }}">
+            <sc-if value="{{ false }}">
               <section data-screen-label="Recently used" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(18px,3vw,24px); box-shadow:{{ shadowSm }}; overflow:hidden;">
                 <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08);">
                   <h2 style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg-1)"><span style="display:inline-flex; color:var(--fg-3);"><i data-lucide="history" style="width:17px;height:17px"></i></span> Recently used</h2>
@@ -726,31 +727,6 @@
                 </div>
               </section>
             </sc-if>
-
-            <section data-screen-label="Quick actions" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(18px,3vw,24px); box-shadow:{{ shadowMd }}; overflow:hidden;">
-              <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="min-width:0;">
-                  <h2 style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg-1)">Quick actions</h2>
-                  <p style="font-size: 13px; line-height: 1.45; color: var(--fg-3); margin-top: 2px; display: none">{{ pinHint }}</p>
-                </div>
-                <sc-if value="{{ hasPins }}">
-                  <span onClick="{{ clearPins }}" role="button" tabIndex="{{ zero }}" style="flex:none; cursor:pointer; font-size:13px; font-weight:600; color:var(--agency-accent);">Clear pins</span>
-                </sc-if>
-              </div>
-              <div style="padding:8px;">
-                <sc-for list="{{ actions }}" as="act" hint-placeholder-count="3">
-                  <div onClick="{{ act.onPick }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; background:{{ act.rowBg }}; margin-bottom:{{ act.rowGap }}; transition:background 180ms cubic-bezier(0.2,0.8,0.3,1);" style-hover="filter:brightness(0.97); background:var(--surface-2);">
-                    <span data-gpl-icon="{{ act.icon }}" style="flex:none; width:40px; height:40px; border-radius:12px; background:{{ act.chipBg }}; display:inline-flex; align-items:center; justify-content:center; color:{{ act.chipFg }};"><i data-lucide="{{ act.icon }}" style="width:19px;height:19px"></i></span>
-                    <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
-                      <span style="font-size:15px; font-weight:600; color:var(--fg-1);">{{ act.title }}</span>
-                      <span style="font-size:13px; line-height:1.45; color:var(--fg-3);">{{ act.hint }}</span>
-                    </span>
-                    <span onClick="{{ act.onToggle }}" role="button" tabIndex="{{ zero }}" title="{{ act.pinTitle }}" style="flex:none; width:32px; height:32px; border-radius:10px; cursor:{{ act.pinCursor }}; display:inline-flex; align-items:center; justify-content:center; background:{{ act.pinBg }}; color:{{ act.pinColor }};" style-hover="background:var(--agency-accent-soft);"><i data-lucide="pin" style="width:16px;height:16px"></i></span>
-                  </div>
-                </sc-for>
-              </div>
-            </section>
-
 
           </div>
         </div>
@@ -1072,11 +1048,11 @@ const MAX_PINS = 4;
 
 const NAV = [
   { id: 'overview', label: 'Dashboard', icon: 'layout-dashboard' },
-  { id: 'outages', label: 'Outages & faults', icon: 'zap-off' },
-  { id: 'services', label: 'My services', icon: 'briefcase' },
-  { id: 'bills', label: 'Billing', icon: 'file-text' },
+  { id: 'outages', label: 'Incidents & outages', icon: 'zap-off' },
+  { id: 'services', label: 'Services', icon: 'briefcase' },
+  { id: 'bills', label: 'Bills', icon: 'file-text' },
   { id: 'usage', label: 'Consumption', icon: 'chart-column', jumpTo: 'Monthly consumption' },
-  { id: 'faq', label: 'FAQ', icon: 'circle-help' }
+  { id: 'faq', label: 'Help & FAQs', icon: 'circle-help' }
 ];
 
 const SEARCH = [
@@ -1219,10 +1195,10 @@ const PAGE_TITLES = {
   usage: 'Consumption',
   connections: 'Manage connections',
   reports: 'Report an issue',
-  bills: 'Bills and payments',
-  services: 'My services',
-  outages: 'Outages & faults',
-  faq: 'FAQ',
+  bills: 'Bills',
+  services: 'My Requests',
+  outages: 'Incidents & outages',
+  faq: 'Help & FAQs',
   prefs: 'Account and notifications'
 };
 
@@ -1230,7 +1206,7 @@ const PAGE_TOOLTIPS = {
   overview: 'Your balance, live outages and recent activity at a glance.',
   usage: 'Your electricity consumption against your monthly average.',
   connections: 'Every connection linked to your profile, and how to add another.',
-  bills: 'Your current bill, payment history and ways to pay.',
+  bills: 'Your current bill and bill history.',
   services: 'Requests you have raised with GPL, open and closed, by case number.',
   outages: 'Report a fault, check outage status, and track outages you have reported.',
   faq: "Answers GPL's representatives work from, matching what you are told on the phone.",
@@ -1297,7 +1273,11 @@ class Component extends DCLogic {
       servicesIntent: { view: 'form', type: (e.detail && e.detail.type) || null, n: Date.now() }
     });
     window.addEventListener('gpl-open-service-request', this.onOpenServiceReq);
-    this.onGotoOutages = () => this.setState({ active: 'outages', outagesIntent: { view: 'problem', n: Date.now() } });
+    this.onGotoOutages = (e) => {
+      const d = e && e.detail;
+      if (d && d.family && d.issue) this.setState(prev => ({ active: 'outages', outagesIntent: { view: 'problem', n: Date.now() }, reportIntent: { family: d.family, issue: d.issue, seq: ((prev.reportIntent && prev.reportIntent.seq) || 0) + 1 } }));
+      else this.setState({ active: 'outages', outagesIntent: { view: 'problem', n: Date.now() } });
+    };
     window.addEventListener('gpl-goto-outages', this.onGotoOutages);
     this.cleanupResize = () => window.removeEventListener('resize', this.onResize);
     // Any click outside the bell or its panel dismisses notifications.
@@ -1373,10 +1353,8 @@ class Component extends DCLogic {
     return [
       { id: 'outage', icon: 'zap', title: 'Report an outage', hint: 'Your power is out', onPick: () => this.openReports('outage'), chipBg: 'var(--agency-accent-soft)', chipFg: 'var(--agency-accent)' },
       { id: 'hazard', icon: 'triangle-alert', title: 'Report a hazard', hint: 'Sagging wires or a fallen pole', onPick: () => this.openReports('danger'), chipBg: 'var(--status-error-bg)', chipFg: 'var(--status-error)' },
-      { id: 'meter', icon: 'gauge', title: 'Meter or prepaid problem', hint: 'Broken meter, keypad or credit', onPick: () => this.openServiceRequest('meter'), chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)' },
       { id: 'bill', icon: 'download', title: 'Download your bill', hint: conn.month + ' statement', onPick: () => this.openBills('current'), chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)' },
-      { id: 'usage', icon: 'chart-column', title: 'Check your consumption', hint: conn.kwh + ' kWh this month', onPick: () => { this.setState({ active: 'overview' }); setTimeout(() => this.scrollToCard('Monthly consumption'), 60); }, chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)' },
-      { id: 'requests', icon: 'list-checks', title: 'Track your requests', hint: (conn.requests || []).length + ' with GPL on this connection', onPick: () => this.openReports(null), chipBg: 'var(--agency-accent-soft)', chipFg: 'var(--agency-accent)' }
+      { id: 'usage', icon: 'chart-column', title: 'Check your consumption', hint: conn.kwh + ' kWh this month', onPick: () => { this.setState({ active: 'overview' }); setTimeout(() => this.scrollToCard('Monthly consumption'), 60); }, chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)' }
     ];
   }
 
@@ -2130,6 +2108,7 @@ class Component extends DCLogic {
       pageTitle: PAGE_TITLES[s.active] || 'Account overview',
       pageTooltip: PAGE_TOOLTIPS[s.active] || '',
       goRequests: () => this.setState({ active: 'services', profile: false, mobileNav: false, servicesIntent: { view: 'track', n: Date.now() } }),
+      openTenancyChange: () => this.setState({ active: 'services', profile: false, mobileNav: false, servicesIntent: { view: 'form', type: 'change-tenancy', n: Date.now() } }),
       goOutageRequests: () => this.setState({ active: 'outages', profile: false, mobileNav: false, outagesIntent: { view: 'track', n: Date.now() } }),
       goOutageStatus: () => this.setState({ active: 'outages', profile: false, mobileNav: false, outagesIntent: { view: 'status', n: Date.now() } }),
       goBillHistory: () => this.openBills('history'),

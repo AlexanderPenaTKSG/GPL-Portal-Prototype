@@ -41,11 +41,6 @@
 
 <div data-screen-label="Consumption" style="--agency-accent: #404293; --agency-accent-strong: #323373; --agency-accent-soft: rgba(64,66,147,0.12); --agency-accent-ring: rgba(64,66,147,0.30); --agency-contrast: #ffffff; background: #eef2f8; color: var(--fg-1); font-family: var(--font-sans); width: 100%; min-width: 0; padding: clamp(20px,3vw,28px) 32px 72px; padding-right: 16px; padding-left: 16px">
 
-  <div style="display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin-bottom:clamp(16px,2.4vw,20px);">
-    <span style="display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:{{ meterBadgeBg }}; color:{{ meterBadgeFg }}; font-size:12.5px; font-weight:700;"><span data-gpl-icon="{{ meterBadgeIcon }}" data-gpl-icon-size="14px" style="display:inline-flex;"><i data-lucide="{{ meterBadgeIcon }}" style="width:14px;height:14px"></i></span> {{ meterBadgeLabel }} meter</span>
-    <span style="font-size:13.5px; color:var(--fg-3);">{{ periodLine }}</span>
-  </div>
-
   <div style="display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,20px); margin-bottom:clamp(16px,2.4vw,20px);">
     <sc-for list="{{ summary }}" as="c" hint-placeholder-count="3">
       <section data-screen-label="Usage summary card" style="flex:1 1 min(240px, 100%); min-width:0; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); padding:clamp(16px,3vw,20px); display:flex; flex-direction:column; gap:10px;">
@@ -72,11 +67,56 @@
     </sc-for>
   </div>
 
-  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; min-width:0;">
+  <div style="display:flex; flex-direction:column; gap:20px; min-width:0;">
 
-    <div style="flex:999 1 min(460px, 100%); min-width:0; display:flex; flex-direction:column; gap:20px;">
+    <section data-screen-label="Days billed card" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); padding:clamp(16px,3vw,20px); display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <span data-gpl-icon="calendar-days" data-gpl-icon-size="17px" style="flex:none; width:40px; height:40px; border-radius:12px; background:var(--surface-4); color:var(--fg-2); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="calendar-days" style="width:19px;height:19px"></i></span>
+      <div style="flex:1 1 240px; min-width:0;">
+        <h2 style="font-size:14px; font-weight:600; color:var(--fg-3);">Days billed</h2>
+        <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:2px;">
+          <span style="font-size:22px; font-weight:700; letter-spacing:-0.02em; line-height:1; color:var(--fg-1);">{{ daysBilledCard.value }}</span>
+          <span style="font-size:13px; font-weight:600; color:var(--fg-4);">{{ daysBilledCard.unit }}</span>
+          <span style="font-size:12.5px; color:var(--fg-3);">· {{ daysBilledCard.foot }}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <span style="display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:{{ meterBadgeBg }}; color:{{ meterBadgeFg }}; font-size:12.5px; font-weight:700;"><span data-gpl-icon="{{ meterBadgeIcon }}" data-gpl-icon-size="14px" style="display:inline-flex;"><i data-lucide="{{ meterBadgeIcon }}" style="width:14px;height:14px"></i></span> {{ meterBadgeLabel }} meter</span>
+          <span style="font-size:12.5px; color:var(--fg-3);">{{ periodLine }}</span>
+        </div>
+      </div>
+      <span style="flex:none;">
+        <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Button" variant="secondary" size="sm" icon-right="arrow-right" on-click="{{ viewBill }}" hint-size="auto,34px">View bill</x-import>
+      </span>
+    </section>
 
-      <section data-screen-label="Consumption trend" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+    <sc-if value="{{ showForecast }}" hint-placeholder-val="{{ true }}">
+      <section data-screen-label="Consumption forecast" style="background:#ffffff; border:1px solid rgba(64,66,147,0.22); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+        <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08); background:var(--agency-accent-soft); display:flex; align-items:center; gap:12px;">
+          <span style="flex:none; width:36px; height:36px; border-radius:11px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="sparkles" style="width:18px;height:18px"></i></span>
+          <h2 style="flex:1; min-width:0; font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">{{ forecastTitle }}</h2>
+        </div>
+        <div style="padding:clamp(16px,3vw,20px); display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
+          <div style="flex:1 1 220px; min-width:0;">
+            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; color:var(--fg-1);">{{ forecastRange }}</span>
+              <span style="font-size:13px; font-weight:600; color:var(--fg-3);">by {{ forecastEnd }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <span style="display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; background:{{ forecastChipBg }}; color:{{ forecastChipFg }}; font-size:12.5px; font-weight:600;"><span data-gpl-icon="{{ forecastChipIcon }}" data-gpl-icon-size="13px" style="display:inline-flex;"><i data-lucide="{{ forecastChipIcon }}" style="width:13px;height:13px"></i></span> {{ forecastChip }}</span>
+            </div>
+          </div>
+          <div style="flex:1 1 220px; min-width:0;">
+            <p style="font-size:13px; color:var(--fg-3);">{{ forecastProgress }}</p>
+            <div style="height:8px; border-radius:999px; background:var(--surface-4); margin-top:10px; overflow:hidden;">
+              <div style="width:{{ forecastPct }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
+            </div>
+            <p style="font-size:12.5px; line-height:1.55; color:var(--fg-4); margin-top:10px;">{{ forecastNote }}</p>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <div style="display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,20px); align-items:stretch;">
+    <section data-screen-label="Consumption trend" style="flex:1.5 1 0; min-width:0; background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
         <div style="padding:16px clamp(16px,4vw,22px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
           <div style="min-width:0;">
             <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Consumption trend</h2>
@@ -100,12 +140,14 @@
               </sc-for>
             </div>
           </div>
+          <sc-if value="{{ false }}">
           <div style="margin-top:18px; padding-top:16px; border-top:1px solid rgba(19,28,46,0.08); display:flex; flex-direction:column; gap:14px;">
             <div style="display:flex; gap:12px; align-items:flex-start;">
               <span style="flex:none; width:34px; height:34px; border-radius:11px; background:var(--agency-accent-soft); color:var(--agency-accent); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="scale" style="width:17px;height:17px"></i></span>
               <p style="flex:1; min-width:0; font-size:14.5px; line-height:1.6; color:var(--fg-1); text-wrap:pretty;">{{ comparisonSentence }}</p>
             </div>
           </div>
+          </sc-if>
           <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid rgba(19,28,46,0.08);">
             <span style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--fg-3);"><span style="width:11px; height:11px; border-radius:3px; background:var(--agency-accent);"></span> Latest billed period</span>
             <span style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--fg-3);"><span style="width:11px; height:11px; border-radius:3px; background:rgba(64,66,147,0.30);"></span> Earlier periods</span>
@@ -114,85 +156,59 @@
         </div>
       </section>
 
-      <section data-screen-label="Consumption history" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
-        <div style="padding:16px clamp(16px,4vw,22px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between;">
-          <div style="flex:1 1 240px; min-width:0;">
+      <section data-screen-label="Consumption history" style="flex:0 1 320px; min-width:280px; display:flex; flex-direction:column; background:#ffffff; border:1px solid var(--agency-accent-ring); border-radius:clamp(18px,3vw,24px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
+        <div style="padding:16px clamp(16px,3vw,20px); background:var(--agency-accent-soft); border-bottom:1px solid var(--agency-accent-ring); display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="min-width:0; display:flex; align-items:center; gap:10px;">
+            <span style="flex:none; width:32px; height:32px; border-radius:10px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="history" style="width:16px;height:16px"></i></span>
             <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Consumption history</h2>
-            <p style="font-size:13px; color:var(--fg-3); margin-top:2px;">{{ historyCaption }}</p>
           </div>
-          <span onClick="{{ queryReading }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 16px; border-radius:999px; background:#ffffff; border:1px solid var(--surface-border); color:var(--fg-2); font-size:13.5px; font-weight:600;" style-hover="border-color:var(--agency-accent); color:var(--agency-accent);"><i data-lucide="message-square-warning" style="width:16px;height:16px"></i> A reading looks wrong</span>
+          <sc-if value="{{ hasMoreHistory }}">
+            <span onClick="{{ openHistoryModal }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; font-size:13px; font-weight:700; color:var(--agency-accent);">View all</span>
+          </sc-if>
         </div>
-        <div class="gpl-usage-table gpl-usage-scroll" style="padding:{{ tablePadTop }} clamp(16px,4vw,22px) clamp(14px,3vw,18px); max-height:{{ tableMaxH }}; overflow:auto;">
-          <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.DataTable" columns="{{ historyColumns }}" rows="{{ historyRows }}" hint-size="100%,320px"></x-import>
-        </div>
-      </section>
-    </div>
-
-    <div style="flex:1 1 min(320px, 100%); min-width:0; max-width:100%; display:flex; flex-direction:column; gap:20px;">
-
-      <sc-if value="{{ showForecast }}" hint-placeholder-val="{{ true }}">
-        <section data-screen-label="Consumption forecast" style="background:#ffffff; border:1px solid rgba(64,66,147,0.22); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
-          <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08); background:var(--agency-accent-soft); display:flex; align-items:center; gap:12px;">
-            <span style="flex:none; width:36px; height:36px; border-radius:11px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="sparkles" style="width:18px;height:18px"></i></span>
-            <h2 style="flex:1; min-width:0; font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">{{ forecastTitle }}</h2>
-          </div>
-          <div style="padding:clamp(16px,3vw,20px);">
-            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; color:var(--fg-1);">{{ forecastRange }}</span>
-              <span style="font-size:13px; font-weight:600; color:var(--fg-3);">by {{ forecastEnd }}</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
-              <span style="display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; background:{{ forecastChipBg }}; color:{{ forecastChipFg }}; font-size:12.5px; font-weight:600;"><span data-gpl-icon="{{ forecastChipIcon }}" data-gpl-icon-size="13px" style="display:inline-flex;"><i data-lucide="{{ forecastChipIcon }}" style="width:13px;height:13px"></i></span> {{ forecastChip }}</span>
-            </div>
-            <p style="font-size:13px; color:var(--fg-3); margin-top:10px;">{{ forecastProgress }}</p>
-            <div style="height:8px; border-radius:999px; background:var(--surface-4); margin-top:14px; overflow:hidden;">
-              <div style="width:{{ forecastPct }}; height:100%; border-radius:999px; background:var(--agency-accent);"></div>
-            </div>
-            <p style="font-size:12.5px; line-height:1.55; color:var(--fg-4); margin-top:14px;">{{ forecastNote }}</p>
-          </div>
-        </section>
-      </sc-if>
-
-      <section data-screen-label="Meter and account" style="background:#ffffff; border:1px solid rgba(19,28,46,0.10); border-radius:clamp(16px,3vw,20px); box-shadow:0 2px 8px rgba(19,28,46,0.06); overflow:hidden;">
-        <div style="padding:16px clamp(16px,3vw,20px); border-bottom:1px solid rgba(19,28,46,0.08); display:flex; align-items:center; gap:12px;">
-          <span style="flex:none; width:36px; height:36px; border-radius:11px; background:var(--surface-4); color:var(--fg-2); display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="gauge" style="width:18px;height:18px"></i></span>
-          <h2 style="flex:1; min-width:0; font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Account and meter</h2>
-        </div>
-        <div style="padding:clamp(14px,2.5vw,18px) clamp(16px,3vw,20px); display:flex; flex-direction:column; gap:12px;">
-          <sc-for list="{{ meterRows }}" as="m" hint-placeholder-count="4">
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px;">
-              <span style="flex:none; font-size:13.5px; color:var(--fg-3);">{{ m.label }}</span>
-              <span style="min-width:0; text-align:right; font-size:13.5px; font-weight:600; color:var(--fg-2);">{{ m.value }}</span>
+        <div style="padding:12px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <sc-for list="{{ visibleHistoryRows }}" as="row" hint-placeholder-count="5">
+            <div style="display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; margin-bottom:4px;">
+              <span style="flex:none; width:40px; height:40px; border-radius:12px; background:{{ row.rowIconBg }}; color:{{ row.rowIconFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ row.rowIcon }}" style="width:19px;height:19px"></i></span>
+              <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                <span style="font-size:15px; font-weight:600; color:var(--fg-1);">{{ row.month }}</span>
+                <span style="font-size:13px; line-height:1.45; color:var(--fg-3);">{{ row.changeLabel }}</span>
+              </span>
+              <span style="flex:none; font-size:14px; font-weight:700; color:var(--fg-1);">{{ row.consumption }}</span>
             </div>
           </sc-for>
         </div>
       </section>
-
-      <sc-if value="{{ showPrepaidPending }}">
-        <section data-screen-label="Prepaid pending integration" style="background:var(--surface-2); border:1px dashed rgba(19,28,46,0.22); border-radius:clamp(16px,3vw,20px); padding:clamp(16px,3vw,20px); display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <x-import component-from-global-scope="GuyanaDesignSystem_c46a8c.Badge" tone="warning" hint-size="auto,26px">Pending integration</x-import>
-            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-2);">Prepaid balance and recharge</h2>
-          </div>
-          <p style="font-size:13.5px; line-height:1.6; color:var(--fg-3);">Token balance, recharge history and online recharge are not part of this release. GPL has not confirmed a data source for prepaid balances, so nothing is shown here yet.</p>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <sc-for list="{{ pendingItems }}" as="p" hint-placeholder-count="3">
-              <div style="display:flex; align-items:center; gap:10px; padding:11px 13px; border-radius:12px; background:#ffffff; border:1px solid rgba(19,28,46,0.08);">
-                <span style="flex:none; color:var(--fg-4); display:inline-flex;"><i data-lucide="lock" style="width:15px;height:15px"></i></span>
-                <span style="flex:1; min-width:0; font-size:13.5px; font-weight:600; color:var(--fg-3);">{{ p }}</span>
-              </div>
-            </sc-for>
-          </div>
-        </section>
-      </sc-if>
-
-      <section data-screen-label="Reading note" style="background: #ffffff; border: 1px solid rgba(19,28,46,0.10); border-radius: clamp(16px,3vw,20px); box-shadow: 0 2px 8px rgba(19,28,46,0.06); padding: clamp(16px,3vw,20px); display: none; gap: 10px; align-items: flex-start">
-        <span style="flex:none; color:var(--status-info); display:inline-flex; margin-top:1px;"><i data-lucide="info" style="width:16px;height:16px"></i></span>
-        <p style="flex:1; min-width:0; font-size:13px; line-height:1.6; color:var(--fg-3);">{{ readingNote }}</p>
-      </section>
-
     </div>
+
   </div>
+
+  <sc-if value="{{ historyModalOpen }}">
+    <div style="position:fixed; inset:0; background:rgba(8,24,30,0.55); display:flex; align-items:center; justify-content:center; padding:20px; z-index:200;" onClick="{{ closeHistoryModal }}">
+      <div role="dialog" aria-modal="{{ true }}" style="width:100%; max-width:460px; max-height:80vh; overflow:hidden; display:flex; flex-direction:column; background:#ffffff; border-radius:20px; box-shadow:0 24px 60px rgba(8,24,30,0.34);" onClick="{{ stop }}">
+        <div style="padding:16px clamp(16px,3vw,20px); background:var(--agency-accent-soft); border-bottom:1px solid var(--agency-accent-ring); display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none;">
+          <div style="min-width:0; display:flex; align-items:center; gap:10px;">
+            <span style="flex:none; width:32px; height:32px; border-radius:10px; background:var(--agency-accent); color:#ffffff; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="history" style="width:16px;height:16px"></i></span>
+            <h2 style="font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--fg-1);">Consumption history</h2>
+          </div>
+          <span onClick="{{ closeHistoryModal }}" role="button" tabIndex="{{ zero }}" style="cursor:pointer; flex:none; width:32px; height:32px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:var(--fg-2);" style-hover="background:#ffffff;"><i data-lucide="x" style="width:18px;height:18px"></i></span>
+        </div>
+        <div style="padding:12px; overflow:auto;">
+          <sc-for list="{{ historyRows }}" as="row" hint-placeholder-count="12">
+            <div style="display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; margin-bottom:4px;">
+              <span style="flex:none; width:40px; height:40px; border-radius:12px; background:{{ row.rowIconBg }}; color:{{ row.rowIconFg }}; display:inline-flex; align-items:center; justify-content:center;"><i data-lucide="{{ row.rowIcon }}" style="width:19px;height:19px"></i></span>
+              <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                <span style="font-size:15px; font-weight:600; color:var(--fg-1);">{{ row.month }}</span>
+                <span style="font-size:13px; line-height:1.45; color:var(--fg-3);">{{ row.changeLabel }}</span>
+              </span>
+              <span style="flex:none; font-size:14px; font-weight:700; color:var(--fg-1);">{{ row.consumption }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 
 </x-dc>
@@ -205,7 +221,7 @@ const LABELS = ['Aug 2025', 'Sep 2025', 'Oct 2025', 'Nov 2025', 'Dec 2025', 'Jan
 const SHORT = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
 
 class Component extends DCLogic {
-  state = { range: 6, mobile: false };
+  state = { range: 6, mobile: false, historyModalOpen: false };
   chartRef = React.createRef();
 
   // The 12-month chart is wider than the card, so the newest period — the one
@@ -327,16 +343,19 @@ class Component extends DCLogic {
     const peak = shown.reduce((a, b) => (b.kwh >= a.kwh ? b : a), shown[0]);
     const max = peak.kwh || 1;
 
+    const rowTone = (c) => c === null || c === 0 ? { bg: 'var(--surface-4)', fg: 'var(--fg-2)', icon: 'minus' } : (c > 0 ? { bg: 'var(--status-warning-bg)', fg: 'var(--status-warning)', icon: 'trending-up' } : { bg: 'var(--status-success-bg)', fg: 'var(--status-success)', icon: 'trending-down' });
     const withChange = all.slice().reverse().map((r, i, arr) => {
       const prev = arr[i + 1];
       const c = prev ? r.kwh - prev.kwh : null;
       const p = prev && prev.kwh ? Math.round((r.kwh - prev.kwh) / prev.kwh * 1000) / 10 : null;
+      const tone = rowTone(c);
       return {
         month: r.label,
         consumption: r.kwh + ' kWh',
         estimated: !prepaid && (i % 4 === 1),
         changeKwh: c,
-        changeLabel: c === null ? '' : (sign(c) + ' kWh · ' + (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p) + '%')
+        changeLabel: c === null ? 'First billed period on record' : (sign(c) + ' kWh · ' + (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p) + '% vs prior'),
+        rowIcon: tone.icon, rowIconBg: tone.bg, rowIconFg: tone.fg
       };
     });
 
@@ -378,32 +397,11 @@ class Component extends DCLogic {
       // The trend card already answers "how much, and up or down on last month",
       // so these three carry what it cannot: intensity per day, the length of
       // the period behind the figure, and the same period a year ago.
-      summary: [
-        {
-          label: 'Average daily use', value: dailyNow, unit: 'kWh/day', icon: 'sun',
-          chipBg: 'var(--agency-accent-soft)', chipFg: 'var(--agency-accent)',
-          hasDelta: true, delta: signF(dailyNow - dailyPrev) + ' kWh/day',
-          deltaBg: dailyTone.bg, deltaFg: dailyTone.fg, deltaIcon: dailyTone.icon,
-          foot: 'vs ' + previous.short
-        },
-        {
-          label: 'Same period last year', value: lastYear, unit: 'kWh', icon: 'history',
-          chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)',
-          hasDelta: true, delta: sign(current.kwh - lastYear) + ' kWh · ' + (yrPct > 0 ? '+' : (yrPct < 0 ? '−' : '')) + Math.abs(yrPct) + '%',
-          deltaBg: yrTone.bg, deltaFg: yrTone.fg, deltaIcon: yrTone.icon,
-          foot: lastYearLabel
-        },
-        // Last in the row, and the only card carrying an action: the period
-        // length is read straight off the bill, so the bill is where its
-        // detail belongs.
-        {
-          label: 'Days billed', value: daysNow, unit: 'days', icon: 'calendar-days',
-          chipBg: 'var(--surface-4)', chipFg: 'var(--fg-2)',
-          hasDelta: false, delta: '', deltaBg: '', deltaFg: '', deltaIcon: 'minus',
-          foot: periodDates + (daysNow === daysPrev ? '' : ' · ' + Math.abs(daysNow - daysPrev) + ' day' + (Math.abs(daysNow - daysPrev) === 1 ? '' : 's') + ' ' + (daysNow > daysPrev ? 'longer' : 'shorter') + ' than ' + previous.short),
-          hasBill: true
-        }
-      ],
+      summary: [],
+      daysBilledCard: {
+        value: daysNow, unit: 'days',
+        foot: periodDates + (daysNow === daysPrev ? '' : ' · ' + Math.abs(daysNow - daysPrev) + ' day' + (Math.abs(daysNow - daysPrev) === 1 ? '' : 's') + ' ' + (daysNow > daysPrev ? 'longer' : 'shorter') + ' than ' + previous.short)
+      },
 
       ranges: [6, 12].map(n => ({
         label: n + ' months',
@@ -426,7 +424,7 @@ class Component extends DCLogic {
         return {
           label: r.short,
           value: r.kwh,
-          h: Math.max(14, Math.round(r.kwh / max * 150)) + 'px',
+          h: Math.max(20, Math.round(r.kwh / max * 220)) + 'px',
           fill: latest ? 'var(--agency-accent)' : 'rgba(64,66,147,0.30)',
           valueFg: latest ? 'var(--agency-accent)' : 'var(--fg-3)',
           labelFg: latest ? 'var(--fg-1)' : 'var(--fg-3)',
@@ -452,7 +450,7 @@ class Component extends DCLogic {
         const vsCurrent = mid - current.kwh;
         const tone = deltaTone(vsCurrent);
         return {
-          showForecast: prepaid ? false : (this.props.showForecast ?? true),
+          showForecast: false,
           forecastTitle: 'Estimate for August 2026',
           forecastRange: low + ' – ' + high + ' kWh',
           forecastEnd: '31 August',
@@ -468,13 +466,21 @@ class Component extends DCLogic {
 
 
       historyCaption: 'Units billed each period, newest first. An estimated reading is corrected by the next actual one.',
-      historyColumns: [
+      historyColumns: s.mobile ? [
         { key: 'month', label: 'Billing month' },
         { key: 'consumption', label: 'Consumption', align: 'right' },
-        { key: 'reading', label: 'Reading', render: (row) => this.readingCell(row) },
-        { key: 'change', label: 'Monthly change', render: (row) => this.changeCell(row) }
+        { key: 'reading', label: 'Reading', render: (row) => this.readingCell(row) }
+      ] : [
+        { key: 'month', label: 'Month' },
+        { key: 'consumption', label: 'Units', align: 'right' }
       ],
       historyRows: withChange,
+      visibleHistoryRows: withChange.slice(0, 4),
+      hasMoreHistory: withChange.length > 4,
+      historyModalOpen: !!s.historyModalOpen,
+      openHistoryModal: () => this.setState({ historyModalOpen: true }),
+      closeHistoryModal: () => this.setState({ historyModalOpen: false }),
+      stop: (e) => e.stopPropagation(),
       queryReading: () => window.dispatchEvent(new CustomEvent('gpl-open-service-request', { detail: { type: 'billing' } })),
       tablePadTop: s.mobile ? '0' : 'clamp(10px,2vw,14px)',
       tableMaxH: s.mobile ? '320px' : 'none',
